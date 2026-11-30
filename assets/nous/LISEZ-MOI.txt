@@ -1,0 +1,6 @@
+Mets ici vos photos (jpg ou png), par exemple 01-rencontre.jpg, 02-premier-rdv.jpg…
+Puis dans nous.html (bloc NOUS, partie histoire), écris le chemin :
+  photo: "assets/nous/01-rencontre.jpg"
+Conseil : photos de moins de 500 Ko, sans espaces ni accents dans le nom.
+
+La chanson : mets ici le fichier audio nommé sweet.mp3 (ou change musique.fichier dans nous.html).

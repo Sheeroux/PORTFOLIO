@@ -1,0 +1,4 @@
+Mets ici les images des projets (photos de terrain, cartes, plans…), en .jpg ou .png.
+Ensuite, dans index.html, bloc DETAILS, remplis images: [ ... ] pour le projet voulu :
+  images: [ { src: "assets/img/duchere-1.jpg", fr: "Légende en français", en: "English caption" } ]
+Conseil : images de moins de 500 Ko pour que le site reste rapide.

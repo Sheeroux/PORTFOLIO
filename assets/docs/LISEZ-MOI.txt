@@ -1,0 +1,5 @@
+Mets ici les rapports et documents PDF (rapports de stage, mémoire, dossiers de projet).
+Exemple : rapport-stage-ecla.pdf
+Ensuite, dans index.html, cherche le bloc DETAILS et écris le chemin dans file: ""
+  → file: "assets/docs/rapport-stage-ecla.pdf"
+Conseil : pas d'espaces ni d'accents dans les noms de fichiers.
