@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rania Elache — Aménagement & territoires</title>
+<meta name="description" content="Portfolio de Rania Elache, étudiante en Master 1 Aménagement et Développement Durable des Territoires à l'Université Jean Moulin Lyon 3.">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#fbf7f5;
+  --paper:#f5eeec;
+  --blush:#ecd0d5;
+  --rose:#dfb3bd;
+  --terra:#a34e66;
+  --terra-deep:#7d3550;
+  --sage:#93a48a;
+  --sage-soft:#f2e6e7;
+  --water:#a9bdc0;
+  --ink:#2e2a2d;
+  --ink-soft:rgba(46,42,45,.74);
+  --ink-faint:rgba(46,42,45,.5);
+  --line:rgba(46,42,45,.12);
+  --serif:"Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --sans:"Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --radius:22px;
+  --shadow:0 1px 0 rgba(46,42,45,.04), 0 24px 50px -30px rgba(90,45,58,.28);
+  --wrap:1160px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:var(--sans);font-weight:400;color:var(--ink);background:var(--cream);line-height:1.65;font-size:16.5px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--terra);color:var(--cream)}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+
+/* ===== Ambient background ===== */
+.ambient{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;
+  background:linear-gradient(180deg,#fcf8f6 0%,#f6efec 100%)}
+.ambient span{position:absolute;border-radius:50%;filter:blur(80px);will-change:transform}
+.ambient .a{width:620px;height:620px;left:-180px;top:-160px;background:radial-gradient(closest-side,rgba(236,196,205,.65),transparent 70%);animation:drift1 40s ease-in-out infinite alternate}
+.ambient .b{width:700px;height:700px;right:-240px;top:30%;background:radial-gradient(closest-side,rgba(214,192,206,.5),transparent 70%);animation:drift2 46s ease-in-out infinite alternate}
+.ambient .c{width:520px;height:520px;left:30%;bottom:-220px;background:radial-gradient(closest-side,rgba(205,140,160,.3),transparent 70%);animation:drift3 52s ease-in-out infinite alternate}
+.ambient svg{position:absolute;inset:0;width:100%;height:100%;opacity:.5}
+@keyframes drift1{to{transform:translate3d(160px,120px,0) scale(1.08)}}
+@keyframes drift2{to{transform:translate3d(-180px,-90px,0) scale(1.1)}}
+@keyframes drift3{to{transform:translate3d(120px,-140px,0) scale(.94)}}
+
+/* ===== Header ===== */
+.header{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .35s ease,box-shadow .35s ease,backdrop-filter .35s}
+.header.is-scrolled{background:rgba(251,247,245,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-family:var(--serif);font-size:1.55rem;font-weight:500;letter-spacing:.01em;display:flex;align-items:center;gap:10px}
+.logo i{font-style:italic;color:var(--terra)}
+.logo-wrap{display:flex;align-items:center;gap:7px}
+.secret{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;margin-top:2px}
+.secret svg{width:13px;height:13px;fill:transparent;stroke:var(--terra);stroke-width:2;transition:fill .35s,transform .35s}
+.secret:hover svg{fill:var(--terra);transform:scale(1.15)}
+.nav__menu{display:flex;align-items:center;gap:6px}
+.nav__link{font-size:.88rem;font-weight:400;letter-spacing:.04em;padding:8px 13px;border-radius:999px;color:var(--ink-soft);transition:color .25s,background .25s}
+.nav__link:hover{color:var(--ink);background:rgba(223,179,189,.22)}
+.nav__link.is-active{color:var(--terra-deep);background:rgba(223,179,189,.3)}
+.lang{margin-left:10px;display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:rgba(255,255,255,.5)}
+.lang button{font-size:.74rem;font-weight:500;letter-spacing:.12em;padding:5px 11px;border-radius:999px;color:var(--ink-faint);transition:all .25s}
+.lang button.is-on{background:var(--ink);color:var(--cream)}
+.nav__toggle{display:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);align-items:center;justify-content:center;flex-direction:column;gap:5px}
+.nav__toggle span{width:16px;height:1.5px;background:var(--ink);transition:transform .3s,opacity .3s}
+
+/* ===== Common ===== */
+section{position:relative}
+.section{padding:120px 0 40px}
+.eyebrow{font-size:.74rem;letter-spacing:.28em;text-transform:uppercase;color:var(--terra);font-weight:500;display:inline-flex;align-items:center;gap:14px}
+.eyebrow::before{content:"";width:34px;height:1px;background:currentColor;opacity:.6}
+.title{font-family:var(--serif);font-weight:500;font-size:clamp(2.4rem,4.6vw,3.6rem);line-height:1.05;letter-spacing:-.01em;margin:14px 0 18px}
+.title em{font-style:italic;color:var(--terra)}
+.lede{color:var(--ink-soft);max-width:60ch;font-weight:300;font-size:1.05rem}
+.head{margin-bottom:56px}
+.card{background:rgba(255,253,250,.72);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.tag{align-self:flex-start;width:fit-content;display:inline-flex;align-items:center;gap:6px;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;font-weight:500;padding:5px 12px;border-radius:999px;background:var(--sage-soft);color:#6e4a52}
+.tag--rose{background:rgba(163,78,102,.13);color:#7d3550}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;font-weight:500;font-size:.95rem;letter-spacing:.02em;transition:transform .3s ease,background .3s,color .3s,box-shadow .3s}
+.btn--solid{background:var(--ink);color:var(--cream);box-shadow:0 14px 28px -16px rgba(46,42,45,.6)}
+.btn--solid:hover{background:var(--terra);transform:translateY(-2px);box-shadow:0 18px 30px -16px rgba(163,78,102,.7)}
+.btn--ghost{border:1px solid rgba(46,42,45,.25);color:var(--ink)}
+.btn--ghost:hover{border-color:var(--terra);color:var(--terra-deep);transform:translateY(-2px)}
+.btn .arr{transition:transform .3s}
+.btn:hover .arr{transform:translateX(4px)}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.is-in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}.reveal.d4{transition-delay:.32s}
+
+/* ===== Hero ===== */
+.hero{min-height:100vh;display:flex;align-items:center;padding:120px 0 70px}
+.hero__grid{display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center}
+.hero__name{font-family:var(--serif);font-weight:500;font-size:clamp(3.6rem,8.4vw,7rem);line-height:.92;letter-spacing:-.02em;margin:22px 0 26px}
+.hero__name em{display:block;font-style:italic;font-weight:400;color:var(--terra);padding-left:.55em}
+.hero__role{font-size:1.12rem;font-weight:400;max-width:34em;margin-bottom:12px}
+.hero__role strong{font-weight:500}
+.hero__seek{color:var(--ink-soft);font-weight:300;max-width:38em;margin-bottom:34px}
+.hero__cta{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:38px}
+.hero__facts{display:flex;flex-wrap:wrap;gap:10px}
+.fact{display:inline-flex;align-items:center;gap:8px;font-size:.84rem;padding:8px 15px;border-radius:999px;background:rgba(255,255,255,.6);border:1px solid var(--line);color:var(--ink-soft)}
+.fact b{font-weight:500;color:var(--ink)}
+.fact .pulse{width:8px;height:8px;border-radius:50%;background:#7f9a6f;box-shadow:0 0 0 0 rgba(127,154,111,.6);animation:pulse 2.4s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(127,154,111,0)}100%{box-shadow:0 0 0 0 rgba(127,154,111,0)}}
+
+.hero__visual{position:relative;justify-self:center;width:min(420px,100%)}
+.arch{position:relative;aspect-ratio:4/5;border-radius:999px 999px 28px 28px;overflow:hidden;border:1px solid rgba(46,42,45,.14);box-shadow:0 40px 80px -40px rgba(110,50,68,.45);background:var(--paper)}
+.arch svg{width:100%;height:100%;display:block}
+.arch__coords{position:absolute;left:50%;transform:translateX(-50%);bottom:18px;white-space:nowrap;padding:4px 14px;border-radius:999px;background:rgba(251,247,245,.88);text-align:center;font-family:var(--serif);font-style:italic;font-size:1rem;color:var(--ink-soft)}
+.seal{position:absolute;left:-46px;bottom:70px;width:132px;height:132px;border-radius:50%;background:var(--cream);border:1px solid var(--line);box-shadow:var(--shadow);display:grid;place-items:center}
+.seal svg{position:absolute;inset:0;animation:spin 36s linear infinite}
+.seal text{font-family:var(--sans);font-size:9.6px;letter-spacing:3.1px;fill:var(--ink-soft);text-transform:uppercase}
+.seal b{font-family:var(--serif);font-size:2.1rem;font-weight:500;font-style:italic;color:var(--terra)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pin{animation:pinpulse 3s ease-out infinite;transform-box:fill-box;transform-origin:center}
+.pin.p2{animation-delay:1s}.pin.p3{animation-delay:2s}
+@keyframes pinpulse{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.6);opacity:0}}
+.flow{stroke-dasharray:6 10;animation:flow 6s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-160}}
+.scroll-hint{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;color:var(--ink-faint)}
+.scroll-hint i{width:1px;height:38px;background:linear-gradient(var(--ink-faint),transparent);animation:hint 2.2s ease-in-out infinite;transform-origin:top}
+@keyframes hint{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ===== Profil ===== */
+.about__grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.about__quote{font-family:var(--serif);font-size:clamp(1.7rem,2.8vw,2.3rem);line-height:1.25;font-weight:400}
+.about__quote em{color:var(--terra);font-style:italic}
+.about__text p{color:var(--ink-soft);font-weight:300;font-size:1.05rem;margin-bottom:18px}
+.about__list{list-style:none;margin-top:28px;border-top:1px solid var(--line)}
+.about__list li{display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.about__list span{color:var(--ink-faint);letter-spacing:.14em;text-transform:uppercase;font-size:.72rem;padding-top:3px}
+.about__list b{font-weight:500;text-align:right}
+.stats{margin-top:80px;display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-radius:var(--radius);overflow:hidden}
+.stat{padding:34px 28px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat__num{font-family:var(--serif);font-size:3.4rem;line-height:1;font-weight:500;color:var(--terra)}
+.stat__label{margin-top:10px;font-size:.9rem;color:var(--ink-soft);font-weight:300}
+
+/* ===== Compétences ===== */
+.skills__grid{display:grid;grid-template-columns:1.2fr .8fr;gap:28px}
+.skills__block{padding:38px 36px}
+.skills__h{font-family:var(--serif);font-size:1.7rem;font-weight:500;margin-bottom:6px}
+.skills__sub{color:var(--ink-faint);font-size:.88rem;margin-bottom:26px}
+.knowhow{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:2px 28px;counter-reset:k}
+.knowhow li{counter-increment:k;display:flex;gap:14px;padding:13px 0;border-bottom:1px solid var(--line);font-size:.96rem;align-items:baseline;transition:color .25s}
+.knowhow li::before{content:counter(k,decimal-leading-zero);font-family:var(--serif);font-style:italic;color:var(--terra);font-size:1.02rem;min-width:22px}
+.knowhow li:hover{color:var(--terra-deep)}
+.tools__group{margin-bottom:24px}
+.tools__group:last-child{margin-bottom:0}
+.tools__cat{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:12px}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.tool{display:inline-flex;align-items:center;gap:9px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.65);font-size:.88rem;transition:transform .25s,border-color .25s}
+.tool:hover{transform:translateY(-2px);border-color:var(--rose)}
+.lvl{display:inline-flex;gap:3px}
+.lvl i{width:6px;height:6px;border-radius:50%;background:var(--rose);opacity:.35}
+.lvl i.on{opacity:1;background:var(--terra)}
+.legend{display:flex;gap:18px;margin-top:22px;font-size:.78rem;color:var(--ink-faint)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.langs{margin-top:28px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.langs__item{padding:28px 30px}
+.langs__top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+.langs__name{font-family:var(--serif);font-size:1.45rem;font-weight:500}
+.langs__lvl{font-size:.8rem;color:var(--terra-deep);font-weight:500;letter-spacing:.06em}
+.bar{height:4px;border-radius:4px;background:rgba(223,179,189,.3);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:4px;background:linear-gradient(90deg,var(--rose),var(--terra));transition:width 1.6s cubic-bezier(.2,.7,.2,1)}
+
+/* ===== Parcours ===== */
+.timeline{position:relative;max-width:880px}
+.timeline::before{content:"";position:absolute;left:150px;top:10px;bottom:10px;width:1px;background:linear-gradient(var(--rose),var(--sage))}
+.tl{display:grid;grid-template-columns:150px 1fr;gap:0;position:relative;padding-bottom:42px}
+.tl:last-child{padding-bottom:0}
+.tl__date{font-family:var(--serif);font-style:italic;font-size:1.25rem;color:var(--terra);padding-top:22px;padding-right:30px}
+.tl__dot{position:absolute;left:144px;top:31px;width:13px;height:13px;border-radius:50%;background:var(--cream);border:2px solid var(--terra)}
+.tl__body{margin-left:40px;padding:26px 30px}
+.tl__title{font-family:var(--serif);font-size:1.55rem;font-weight:500;line-height:1.2;margin-bottom:6px}
+.tl__school{color:var(--ink-soft);font-size:.95rem;margin-bottom:14px}
+.tl__tags{display:flex;flex-wrap:wrap;gap:7px}
+
+/* ===== Expériences ===== */
+.feature{display:grid;grid-template-columns:1.25fr .75fr;overflow:hidden;margin-bottom:28px}
+.feature__main{padding:46px 44px}
+.feature__meta{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:18px;font-size:.88rem;color:var(--ink-soft)}
+.feature__title{font-family:var(--serif);font-size:clamp(1.9rem,3vw,2.5rem);font-weight:500;line-height:1.1;margin-bottom:8px}
+.feature__title em{font-style:italic;color:var(--terra)}
+.feature__org{font-size:1rem;color:var(--ink-soft);margin-bottom:24px}
+.bullets{list-style:none}
+.bullets li{position:relative;padding-left:24px;margin-bottom:11px;color:var(--ink-soft);font-weight:300}
+.bullets li::before{content:"";position:absolute;left:2px;top:.72em;width:9px;height:1px;background:var(--terra)}
+.bullets b{font-weight:500;color:var(--ink)}
+.feature__side{background:linear-gradient(160deg,#bd6a81 0%,var(--terra-deep) 100%);color:var(--cream);padding:46px 38px;display:flex;flex-direction:column;justify-content:center;gap:28px;position:relative;overflow:hidden}
+.feature__side::after{content:"";position:absolute;right:-90px;top:-90px;width:260px;height:260px;border-radius:50%;border:1px solid rgba(255,255,255,.18);box-shadow:0 0 0 30px rgba(255,255,255,.04),0 0 0 62px rgba(255,255,255,.03)}
+.kpi{position:relative;z-index:1}
+.kpi__n{font-family:var(--serif);font-size:3.2rem;line-height:1;font-weight:500}
+.kpi__l{font-size:.86rem;opacity:.85;margin-top:6px;font-weight:300}
+.xp__grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.xp{padding:36px 34px;transition:transform .4s ease,box-shadow .4s ease}
+.xp:hover{transform:translateY(-4px);box-shadow:0 1px 0 rgba(46,42,45,.04),0 34px 60px -32px rgba(90,45,58,.38)}
+.xp__date{font-family:var(--serif);font-style:italic;color:var(--terra);font-size:1.1rem;margin-bottom:10px}
+.xp__title{font-family:var(--serif);font-size:1.6rem;font-weight:500;line-height:1.15;margin-bottom:6px}
+.xp__org{font-size:.94rem;color:var(--ink-soft);margin-bottom:20px}
+
+/* ===== Projets ===== */
+.memoire{display:grid;grid-template-columns:.9fr 1.1fr;gap:0;overflow:hidden;margin-bottom:28px}
+.memoire__left{background:var(--sage-soft);padding:46px 42px;position:relative;overflow:hidden}
+.memoire__left .tag{background:rgba(255,255,255,.75)}
+.memoire__left svg{position:absolute;right:-70px;bottom:-70px;width:260px;opacity:.35}
+.memoire__q{font-family:var(--serif);font-size:clamp(1.45rem,2.3vw,1.85rem);line-height:1.25;font-style:italic;position:relative;margin-top:20px}
+.memoire__right{padding:46px 44px}
+.memoire__kpis{display:flex;gap:36px;margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+.memoire__kpis b{display:block;font-family:var(--serif);font-size:2.4rem;line-height:1;color:var(--terra);font-weight:500}
+.memoire__kpis span{font-size:.84rem;color:var(--ink-soft)}
+.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.project{padding:30px 28px 28px;display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden;transition:transform .4s ease,box-shadow .4s ease}
+.project:hover{transform:translateY(-5px);box-shadow:0 1px 0 rgba(46,42,45,.04),0 34px 60px -32px rgba(90,45,58,.38)}
+.project__n{position:absolute;right:22px;top:16px;font-family:var(--serif);font-style:italic;font-size:2.6rem;color:rgba(163,78,102,.16);line-height:1}
+.project__title{font-family:var(--serif);font-size:1.45rem;font-weight:500;line-height:1.15;padding-right:40px}
+.project p{color:var(--ink-soft);font-weight:300;font-size:.95rem}
+.project--wide{grid-column:span 3;display:grid;grid-template-columns:auto 1fr;gap:12px 40px;align-items:start;background:linear-gradient(120deg,rgba(236,208,213,.6),rgba(255,253,250,.8))}
+.project--wide .project__head{display:flex;flex-direction:column;gap:12px;min-width:280px}
+
+/* ===== Intérêts ===== */
+.interests{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.interest{padding:30px 18px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;transition:transform .35s}
+.interest:hover{transform:translateY(-4px)}
+.interest svg{width:40px;height:40px;stroke:var(--terra);fill:none;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.interest span{font-family:var(--serif);font-size:1.2rem}
+
+/* ===== Contact ===== */
+.contact{padding:130px 0 90px}
+.contact__box{padding:70px 60px;text-align:center;position:relative;overflow:hidden}
+.contact__box::before{content:"";position:absolute;inset:0;background:radial-gradient(700px 320px at 50% 0%,rgba(223,179,189,.35),transparent 70%);z-index:-1}
+.contact__title{font-family:var(--serif);font-weight:400;font-size:clamp(2.2rem,4.6vw,3.8rem);line-height:1.08;max-width:16em;margin:18px auto 22px}
+.contact__title em{font-style:italic;color:var(--terra)}
+.contact__lede{color:var(--ink-soft);font-weight:300;max-width:46ch;margin:0 auto 40px}
+.contact__row{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
+.chan{display:flex;align-items:center;gap:14px;padding:16px 22px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.7);text-align:left;transition:border-color .3s,transform .3s}
+.chan:hover{border-color:var(--rose);transform:translateY(-2px)}
+.chan__ico{width:42px;height:42px;border-radius:50%;background:rgba(223,179,189,.3);display:grid;place-items:center;flex:none}
+.chan__ico svg{width:19px;height:19px;stroke:var(--terra-deep);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.chan small{display:block;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-faint)}
+.chan b{font-weight:500;font-size:.96rem}
+.copy{font-size:.74rem;font-weight:500;letter-spacing:.08em;padding:6px 12px;border-radius:999px;background:var(--ink);color:var(--cream);margin-left:6px;transition:background .25s}
+.copy:hover{background:var(--terra)}
+.footer{padding:34px 0 46px;border-top:1px solid var(--line);font-size:.85rem;color:var(--ink-faint)}
+.footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.footer .logo{font-size:1.2rem;color:var(--ink)}
+
+/* ===== CV modal ===== */
+.modal{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(40,28,32,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.modal.is-open{opacity:1;visibility:visible}
+.modal__panel{width:min(820px,100%);max-height:calc(100vh - 48px);background:var(--cream);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transform:translateY(20px) scale(.98);transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.modal.is-open .modal__panel{transform:none}
+.modal__bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px 14px 24px;border-bottom:1px solid var(--line)}
+.modal__bar h3{font-family:var(--serif);font-weight:500;font-size:1.3rem}
+.modal__actions{display:flex;gap:8px;align-items:center}
+.modal__actions a{font-size:.82rem;padding:8px 14px;border-radius:999px;border:1px solid var(--line)}
+.modal__actions a:hover{border-color:var(--terra);color:var(--terra-deep)}
+.modal__close{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);font-size:1.2rem;line-height:1}
+.modal__body{overflow:auto;background:#ece4e3;padding:20px}
+.modal__body img{margin:0 auto;border-radius:6px;box-shadow:0 20px 40px -20px rgba(0,0,0,.35)}
+
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--ink);color:var(--cream);padding:11px 20px;border-radius:999px;font-size:.88rem;opacity:0;transition:all .35s;z-index:120;pointer-events:none}
+.toast.is-on{opacity:1;transform:translate(-50%,0)}
+
+
+/* ===== Bouton « Voir le détail » ===== */
+.more{align-self:flex-start;margin-top:auto;display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;border:1px solid rgba(163,78,102,.35);color:var(--terra-deep);font-size:.86rem;font-weight:500;letter-spacing:.02em;background:rgba(255,255,255,.55);transition:background .3s,color .3s,border-color .3s,transform .3s}
+.more:hover{background:var(--terra);border-color:var(--terra);color:var(--cream);transform:translateY(-2px)}
+.more .arr{transition:transform .3s}
+.more:hover .arr{transform:translateX(4px)}
+.feature__main .more,.xp .more,.memoire__right .more{margin-top:24px}
+.project .more{margin-top:auto;padding-top:9px}
+.project p{margin-bottom:6px}
+.project--wide .more{margin-top:6px}
+
+/* ===== Panneau de détail ===== */
+.drawer{position:fixed;inset:0;z-index:90;visibility:hidden}
+.drawer.is-open{visibility:visible}
+.drawer__veil{position:absolute;inset:0;background:rgba(40,28,32,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .4s}
+.drawer.is-open .drawer__veil{opacity:1}
+.drawer__panel{position:absolute;top:0;right:0;bottom:0;width:min(720px,100%);background:var(--cream);box-shadow:-30px 0 60px -30px rgba(50,30,38,.35);transform:translateX(100%);transition:transform .55s cubic-bezier(.2,.75,.2,1);display:flex;flex-direction:column}
+.drawer.is-open .drawer__panel{transform:none}
+.drawer__top{display:flex;justify-content:space-between;align-items:center;padding:18px 26px;border-bottom:1px solid var(--line);background:rgba(251,247,245,.95)}
+.drawer__top .tag{margin:0}
+.drawer__close{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);font-size:1.3rem;line-height:1;transition:background .25s,color .25s}
+.drawer__close:hover{background:var(--ink);color:var(--cream)}
+.drawer__scroll{overflow-y:auto;padding:38px 44px 60px;flex:1}
+.d-title{font-family:var(--serif);font-weight:500;font-size:clamp(1.9rem,3.6vw,2.6rem);line-height:1.1;margin-bottom:14px}
+.d-meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:30px}
+.d-meta span{font-size:.84rem;padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.6);color:var(--ink-soft)}
+.d-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:34px}
+.d-kpi{padding:18px 18px;border-radius:16px;background:linear-gradient(150deg,rgba(240,222,226,.9),rgba(255,253,250,.9));border:1px solid var(--line)}
+.d-kpi b{display:block;font-family:var(--serif);font-size:2.1rem;line-height:1;color:var(--terra);font-weight:500}
+.d-kpi span{font-size:.8rem;color:var(--ink-soft)}
+.d-sec{margin-bottom:32px}
+.d-h{font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--terra);font-weight:500;margin-bottom:14px;display:flex;align-items:center;gap:12px}
+.d-h::after{content:"";flex:1;height:1px;background:var(--line)}
+.d-sec p{color:var(--ink-soft);font-weight:300;font-size:1.02rem;margin-bottom:12px}
+.d-tags{display:flex;flex-wrap:wrap;gap:7px}
+.d-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.d-gallery figure{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--paper)}
+.d-gallery img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.d-gallery figcaption{font-size:.8rem;color:var(--ink-soft);padding:8px 12px}
+.d-docs{display:flex;flex-direction:column;gap:10px}
+.doc{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.7)}
+.doc__ico{width:42px;height:42px;border-radius:12px;background:rgba(223,179,189,.3);display:grid;place-items:center;flex:none}
+.doc__ico svg{width:20px;height:20px;stroke:var(--terra-deep);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.doc__txt{flex:1;min-width:0}
+.doc__txt b{display:block;font-weight:500;font-size:.96rem}
+.doc__txt small{color:var(--ink-faint);font-size:.8rem}
+.doc__act{display:flex;gap:8px;flex-wrap:wrap}
+.doc__act a{font-size:.8rem;font-weight:500;padding:8px 14px;border-radius:999px;border:1px solid var(--line);transition:all .25s}
+.doc__act a:hover{border-color:var(--terra);color:var(--terra-deep)}
+.doc__act a.solid{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.doc__act a.solid:hover{background:var(--terra);border-color:var(--terra);color:var(--cream)}
+.doc--soon{border-style:dashed;background:transparent}
+.doc--soon .doc__ico{background:var(--sage-soft)}
+.doc--soon .doc__ico svg{stroke:#8a6a72}
+.d-links{display:flex;flex-wrap:wrap;gap:10px}
+.d-links a{font-size:.86rem;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.6)}
+.d-links a:hover{border-color:var(--terra);color:var(--terra-deep)}
+.d-related{margin-top:8px}
+.d-nav{display:flex;justify-content:space-between;gap:12px;padding:16px 26px;border-top:1px solid var(--line)}
+.d-nav button{font-size:.84rem;color:var(--ink-soft);padding:8px 4px;transition:color .25s}
+.d-nav button:hover{color:var(--terra-deep)}
+.d-nav button[disabled]{opacity:.3;pointer-events:none}
+@media (max-width:680px){
+  .drawer__scroll{padding:28px 22px 50px}
+  .doc{flex-wrap:wrap}
+  .doc__act{width:100%;padding-left:56px}
+}
+
+/* ===== Responsive ===== */
+@media (max-width:1020px){
+  .hero__grid,.about__grid,.skills__grid,.feature,.memoire{grid-template-columns:1fr}
+  .hero__visual{margin-top:20px;width:min(360px,86%)}
+  .scroll-hint{display:none}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(2){border-right:0}
+  .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .projects{grid-template-columns:1fr 1fr}
+  .project--wide{grid-column:span 2;grid-template-columns:1fr}
+  .interests{grid-template-columns:repeat(3,1fr)}
+  .feature__side{flex-direction:row;flex-wrap:wrap;justify-content:space-between}
+}
+@media (max-width:860px){
+  .nav__toggle{display:flex}
+  .nav__menu{position:fixed;top:76px;left:14px;right:14px;flex-direction:column;align-items:stretch;padding:14px;border-radius:20px;background:rgba(251,247,245,.97);border:1px solid var(--line);box-shadow:var(--shadow);transform:translateY(-12px);opacity:0;visibility:hidden;transition:all .3s}
+  .nav__menu.is-open{transform:none;opacity:1;visibility:visible}
+  .nav__link{padding:12px 16px}
+  .lang{margin:8px 0 0;align-self:flex-start}
+  .nav__toggle.is-open span:first-child{transform:translateY(3.25px) rotate(45deg)}
+  .nav__toggle.is-open span:last-child{transform:translateY(-3.25px) rotate(-45deg)}
+}
+@media (max-width:680px){
+  body{font-size:16px}
+  .wrap{padding:0 20px}
+  .section{padding:90px 0 30px}
+  .knowhow,.langs,.xp__grid,.projects{grid-template-columns:1fr}
+  .project--wide{grid-column:auto}
+  .project--wide .project__head{min-width:0}
+  .timeline::before{left:6px}
+  .tl{grid-template-columns:1fr}
+  .tl__dot{left:0}
+  .tl__date{padding:0 0 8px 34px}
+  .tl__body{margin-left:30px}
+  .feature__main,.memoire__left,.memoire__right,.skills__block{padding:32px 26px}
+  .contact__box{padding:50px 24px}
+  .interests{grid-template-columns:repeat(2,1fr)}
+  .seal{left:-18px;width:108px;height:108px}
+  .stat{padding:26px 20px}
+  .stat__num{font-size:2.7rem}
+  .hero__name em{padding-left:.3em}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- Fond animé -->
+<div class="ambient" aria-hidden="true">
+  <span class="a"></span><span class="b"></span><span class="c"></span>
+  <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+    <g fill="none" stroke="#a34e66" stroke-opacity=".09" stroke-width="1">
+      <path d="M-50 140 C 220 60, 420 240, 700 170 S 1180 40, 1500 150"/>
+      <path d="M-50 180 C 220 100, 420 280, 700 210 S 1180 80, 1500 190"/>
+      <path d="M-50 220 C 220 140, 420 320, 700 250 S 1180 120, 1500 230"/>
+      <path d="M-50 700 C 260 620, 520 800, 820 720 S 1240 600, 1500 690"/>
+      <path d="M-50 740 C 260 660, 520 840, 820 760 S 1240 640, 1500 730"/>
+      <path d="M-50 780 C 260 700, 520 880, 820 800 S 1240 680, 1500 770"/>
+    </g>
+  </svg>
+</div>
+
+<!-- ============ HEADER ============ -->
+<header class="header" id="header">
+  <nav class="nav wrap">
+    <div class="logo-wrap"><a href="#home" class="logo"><span>Rania <i>Elache</i></span></a><a href="nous.html" class="secret" aria-label="♡" title="♡"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5.5 16 2.5 12.6 2.5 8.9A4.6 4.6 0 0 1 12 6.3a4.6 4.6 0 0 1 9.5 2.6c0 3.7-3 7.1-9.5 11.6z"/></svg></a></div>
+    <div class="nav__menu" id="menu">
+      <a href="#about" class="nav__link" data-i18n="nav.about">Profil</a>
+      <a href="#skills" class="nav__link" data-i18n="nav.skills">Compétences</a>
+      <a href="#parcours" class="nav__link" data-i18n="nav.parcours">Parcours</a>
+      <a href="#experience" class="nav__link" data-i18n="nav.xp">Expériences</a>
+      <a href="#projects" class="nav__link" data-i18n="nav.projects">Projets</a>
+      <a href="#contact" class="nav__link" data-i18n="nav.contact">Contact</a>
+      <div class="lang" role="group" aria-label="Langue">
+        <button type="button" data-lang="fr" class="is-on">FR</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+    </div>
+    <button class="nav__toggle" id="toggle" aria-label="Menu"><span></span><span></span></button>
+  </nav>
+</header>
+
+<main>
+<!-- ============ HERO ============ -->
+<section class="hero" id="home">
+  <div class="wrap hero__grid">
+    <div>
+      <span class="eyebrow reveal" data-i18n="hero.eyebrow">Aménagement &amp; territoires durables</span>
+      <h1 class="hero__name reveal d1">Rania<em>Elache</em></h1>
+      <p class="hero__role reveal d2" data-i18n="hero.role">Étudiante en <strong>Master 1 Aménagement et Développement Durable des Territoires</strong> à l'Université Jean Moulin Lyon&nbsp;3.</p>
+      <p class="hero__seek reveal d2" data-i18n="hero.seek">À la recherche d'un stage de 3 à 6 mois en aménagement urbain, renouvellement urbain, habitat, mobilités et espaces publics.</p>
+      <div class="hero__cta reveal d3">
+        <a href="#contact" class="btn btn--solid"><span data-i18n="hero.cta1">Me contacter</span> <span class="arr">→</span></a>
+        <button type="button" class="btn btn--ghost" data-open-cv><span data-i18n="hero.cta2">Voir mon CV</span></button>
+      </div>
+      <div class="hero__facts reveal d4">
+        <span class="fact"><span class="pulse"></span><span data-i18n="hero.f1">Disponible en <b>mars 2027</b></span></span>
+        <span class="fact" data-i18n="hero.f2">Basée à <b>Lyon</b></span>
+        <span class="fact" data-i18n="hero.f3">FR · EN <b>C1</b> · ES <b>B2</b></span>
+      </div>
+    </div>
+
+    <div class="hero__visual reveal d2">
+      <div class="arch">
+        <!-- Illustration : deux rivières qui se rejoignent, courbes de niveau et tissu urbain -->
+        <svg viewBox="0 0 400 500" aria-hidden="true">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#efd6db"/>
+              <stop offset=".55" stop-color="#f8f1ef"/>
+              <stop offset="1" stop-color="#f1ebe7"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="500" fill="url(#sky)"/>
+          <g fill="none" stroke="#93a48a" stroke-opacity=".55" stroke-width="1">
+            <path d="M-10 120 C 80 90, 160 150, 250 115 S 380 80, 420 110"/>
+            <path d="M-10 145 C 80 115, 160 175, 250 140 S 380 105, 420 135"/>
+            <path d="M-10 170 C 90 140, 170 200, 260 165 S 380 130, 420 160"/>
+            <ellipse cx="300" cy="78" rx="46" ry="22"/>
+            <ellipse cx="300" cy="78" rx="28" ry="12"/>
+            <ellipse cx="300" cy="78" rx="12" ry="5"/>
+          </g>
+          <!-- îlots urbains -->
+          <g fill="#e2b9c2" fill-opacity=".55">
+            <rect x="40" y="230" width="34" height="22" rx="3"/><rect x="80" y="230" width="22" height="22" rx="3"/>
+            <rect x="40" y="258" width="22" height="30" rx="3"/><rect x="68" y="258" width="34" height="30" rx="3"/>
+            <rect x="40" y="294" width="62" height="20" rx="3"/>
+            <rect x="250" y="250" width="30" height="26" rx="3"/><rect x="286" y="250" width="40" height="26" rx="3"/>
+            <rect x="332" y="250" width="26" height="26" rx="3"/>
+            <rect x="250" y="282" width="46" height="24" rx="3"/><rect x="302" y="282" width="56" height="24" rx="3"/>
+            <rect x="250" y="312" width="26" height="30" rx="3"/><rect x="282" y="312" width="38" height="30" rx="3"/>
+            <rect x="326" y="312" width="32" height="30" rx="3"/>
+          </g>
+          <g fill="#a34e66" fill-opacity=".55">
+            <rect x="80" y="230" width="22" height="22" rx="3"/>
+            <rect x="286" y="282" width="10" height="24" rx="2"/>
+          </g>
+          <!-- parc -->
+          <g fill="#93a48a" fill-opacity=".45">
+            <circle cx="150" cy="215" r="9"/><circle cx="166" cy="222" r="7"/><circle cx="140" cy="230" r="6"/>
+            <circle cx="330" cy="215" r="8"/><circle cx="345" cy="224" r="6"/>
+          </g>
+          <!-- rivières -->
+          <path d="M120 -10 C 140 90, 110 170, 170 260 S 210 380, 205 520" fill="none" stroke="#a9bdc0" stroke-width="16" stroke-linecap="round"/>
+          <path d="M430 150 C 340 190, 260 200, 225 290 S 205 380, 205 520" fill="none" stroke="#a9bdc0" stroke-width="20" stroke-linecap="round"/>
+          <path d="M120 -10 C 140 90, 110 170, 170 260 S 210 380, 205 520" fill="none" stroke="#fbf7f5" stroke-width="1.2" class="flow"/>
+          <path d="M430 150 C 340 190, 260 200, 225 290 S 205 380, 205 520" fill="none" stroke="#fbf7f5" stroke-width="1.2" class="flow"/>
+          <!-- itinéraire -->
+          <path d="M60 340 C 110 330, 150 370, 205 360 S 300 330, 350 370" fill="none" stroke="#2e2a2d" stroke-opacity=".5" stroke-width="1.2" stroke-dasharray="3 5"/>
+          <!-- repères -->
+          <g>
+            <circle cx="91" cy="241" r="7" fill="#a34e66" fill-opacity=".35" class="pin"/>
+            <circle cx="91" cy="241" r="4" fill="#a34e66"/>
+            <circle cx="291" cy="294" r="7" fill="#a34e66" fill-opacity=".35" class="pin p2"/>
+            <circle cx="291" cy="294" r="4" fill="#a34e66"/>
+            <circle cx="208" cy="372" r="7" fill="#a34e66" fill-opacity=".35" class="pin p3"/>
+            <circle cx="208" cy="372" r="4" fill="#a34e66"/>
+          </g>
+        </svg>
+        <div class="arch__coords">45°45′ N · 4°50′ E</div>
+      </div>
+      <div class="seal" aria-hidden="true">
+        <svg viewBox="0 0 132 132">
+          <defs><path id="circ" d="M66,66 m-50,0 a50,50 0 1,1 100,0 a50,50 0 1,1 -100,0"/></defs>
+          <text><textPath href="#circ">Aménagement · Territoires · Lyon ·</textPath></text>
+        </svg>
+        <b>RE</b>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true"><span data-i18n="hero.scroll">Défiler</span><i></i></div>
+</section>
+
+<!-- ============ PROFIL ============ -->
+<section class="section" id="about">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow" data-i18n="about.eyebrow">Profil</span>
+      <h2 class="title" data-i18n="about.title">Penser les territoires <em>à hauteur d'habitant</em></h2>
+    </div>
+    <div class="about__grid">
+      <p class="about__quote reveal" data-i18n="about.quote">« J'aspire à contribuer à des projets qui <em>améliorent le cadre de vie</em> et favorisent un aménagement durable des territoires. »</p>
+      <div class="about__text reveal d1">
+        <p data-i18n="about.p1">Étudiante en Master 1 ADDT à l'Université Jean Moulin Lyon 3, je recherche un stage de 3 à 6 mois dans le domaine de l'aménagement du territoire.</p>
+        <p data-i18n="about.p2">Mes expériences universitaires et professionnelles m'ont permis de développer des compétences en diagnostic territorial, analyse des usages, enquêtes de terrain et conduite de projets, que je souhaite continuer à approfondir.</p>
+        <ul class="about__list">
+          <li><span data-i18n="about.l1">Ville</span><b data-i18n="about.v1">Lyon</b></li>
+          <li><span data-i18n="about.l2">Recherche</span><b data-i18n="about.v2">Stage de 3 à 6 mois</b></li>
+          <li><span data-i18n="about.l3">Disponibilité</span><b data-i18n="about.v3">Mars 2027</b></li>
+          <li><span data-i18n="about.l4">Mobilité</span><b data-i18n="about.v4">Permis B</b></li>
+        </ul>
+      </div>
+    </div>
+    <div class="stats card reveal">
+      <div class="stat"><div class="stat__num" data-count="3">0</div><div class="stat__label" data-i18n="stat.1">stages en aménagement, environnement et patrimoine</div></div>
+      <div class="stat"><div class="stat__num" data-count="9">0</div><div class="stat__label" data-i18n="stat.2">diagnostics de mobilité réalisés en entreprise</div></div>
+      <div class="stat"><div class="stat__num" data-count="1700" data-prefix="~">0</div><div class="stat__label" data-i18n="stat.3">salariés concernés par le plan de déplacement</div></div>
+      <div class="stat"><div class="stat__num" data-count="12">0</div><div class="stat__label" data-i18n="stat.4">entretiens semi-directifs menés pour le mémoire</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMPÉTENCES ============ -->
+<section class="section" id="skills">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow" data-i18n="skills.eyebrow">Compétences</span>
+      <h2 class="title" data-i18n="skills.title">Du terrain <em>à la carte</em></h2>
+      <p class="lede" data-i18n="skills.lede">Observer, interroger, analyser puis représenter : une boîte à outils qui accompagne chaque étape d'un projet de territoire.</p>
+    </div>
+    <div class="skills__grid">
+      <div class="card skills__block reveal">
+        <h3 class="skills__h" data-i18n="skills.h1">Savoir-faire</h3>
+        <p class="skills__sub" data-i18n="skills.s1">Méthodes et approches</p>
+        <ul class="knowhow">
+          <li data-i18n="k.1">Diagnostic territorial</li>
+          <li data-i18n="k.2">Analyse des usages et pratiques de l'espace</li>
+          <li data-i18n="k.3">Aménagement et requalification des espaces publics</li>
+          <li data-i18n="k.4">Analyse des politiques publiques territoriales</li>
+          <li data-i18n="k.5">Documents de planification (PLU, PLUi, SCoT, SRADDET)</li>
+          <li data-i18n="k.6">Diagnostic stratégique (SWOT)</li>
+          <li data-i18n="k.7">Enquêtes de terrain et entretiens (quali &amp; quanti)</li>
+          <li data-i18n="k.8">Conduite et suivi de projets</li>
+          <li data-i18n="k.9">Coordination des acteurs territoriaux</li>
+          <li data-i18n="k.10">Traitement de données</li>
+          <li data-i18n="k.11">Cartographie</li>
+        </ul>
+      </div>
+      <div class="card skills__block reveal d1">
+        <h3 class="skills__h" data-i18n="skills.h2">Logiciels</h3>
+        <p class="skills__sub" data-i18n="skills.s2">Outils maîtrisés</p>
+        <div class="tools__group">
+          <div class="tools__cat" data-i18n="tools.c1">SIG &amp; cartographie</div>
+          <div class="tools">
+            <span class="tool">QGIS <span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i></span></span>
+            <span class="tool">ArcGIS Pro <span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i></span></span>
+            <span class="tool">QField <span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i></span></span>
+            <span class="tool">uMap <span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i></span></span>
+            <span class="tool">Magrit <span class="lvl"><i class="on"></i><i class="on"></i><i></i></span></span>
+          </div>
+        </div>
+        <div class="tools__group">
+          <div class="tools__cat" data-i18n="tools.c2">Graphisme &amp; mise en page</div>
+          <div class="tools">
+            <span class="tool">GIMP <span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i></span></span>
+            <span class="tool">Canva <span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i></span></span>
+            <span class="tool">Inkscape <span class="lvl"><i class="on"></i><i class="on"></i><i></i></span></span>
+            <span class="tool">Scribus <span class="lvl"><i class="on"></i><i class="on"></i><i></i></span></span>
+          </div>
+        </div>
+        <div class="tools__group">
+          <div class="tools__cat" data-i18n="tools.c3">Enquêtes &amp; bureautique</div>
+          <div class="tools">
+            <span class="tool">Sphinx <span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i></span></span>
+            <span class="tool">Pack Office <span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i></span></span>
+          </div>
+        </div>
+        <div class="legend">
+          <span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i></span><span data-i18n="tools.adv">Avancé</span></span>
+          <span><span class="lvl"><i class="on"></i><i class="on"></i><i></i></span><span data-i18n="tools.mid">Intermédiaire</span></span>
+        </div>
+      </div>
+    </div>
+    <div class="langs">
+      <div class="card langs__item reveal">
+        <div class="langs__top"><span class="langs__name" data-i18n="lang.fr">Français</span></div>
+        <div class="bar"><i data-w="100"></i></div>
+      </div>
+      <div class="card langs__item reveal d1">
+        <div class="langs__top"><span class="langs__name" data-i18n="lang.en">Anglais</span><span class="langs__lvl">C1</span></div>
+        <div class="bar"><i data-w="84"></i></div>
+      </div>
+      <div class="card langs__item reveal d2">
+        <div class="langs__top"><span class="langs__name" data-i18n="lang.es">Espagnol</span><span class="langs__lvl">B2</span></div>
+        <div class="bar"><i data-w="66"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PARCOURS ============ -->
+<section class="section" id="parcours">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow" data-i18n="par.eyebrow">Parcours</span>
+      <h2 class="title" data-i18n="par.title">Une formation <em>ancrée à Lyon</em></h2>
+    </div>
+    <div class="timeline">
+      <div class="tl reveal">
+        <div class="tl__date">2026 – 2027</div>
+        <span class="tl__dot"></span>
+        <div class="card tl__body">
+          <h3 class="tl__title" data-i18n="par.m1">Master 1 Gestion des Territoires et Développement Local</h3>
+          <p class="tl__school" data-i18n="par.m1s">Parcours Aménagement et Développement Durable des Territoires (ADDT) · Université Jean Moulin Lyon 3</p>
+          <div class="tl__tags">
+            <span class="tag" data-i18n="par.t1">Aménagement territorial</span>
+            <span class="tag" data-i18n="par.t2">Géomatique</span>
+            <span class="tag" data-i18n="par.t3">Planification urbaine</span>
+            <span class="tag" data-i18n="par.t4">Transition écologique</span>
+            <span class="tag" data-i18n="par.t5">Politiques publiques</span>
+            <span class="tag" data-i18n="par.t6">Diagnostic territorial</span>
+          </div>
+        </div>
+      </div>
+      <div class="tl reveal d1">
+        <div class="tl__date">2023 – 2026</div>
+        <span class="tl__dot"></span>
+        <div class="card tl__body">
+          <h3 class="tl__title" data-i18n="par.l3">Licence Géographie et Aménagement</h3>
+          <p class="tl__school" data-i18n="par.l3s">Université Jean Moulin Lyon 3</p>
+          <div class="tl__tags"><span class="tag tag--rose" data-i18n="par.mention">Mention assez bien</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPÉRIENCES ============ -->
+<section class="section" id="experience">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow" data-i18n="xp.eyebrow">Expériences professionnelles</span>
+      <h2 class="title" data-i18n="xp.title">Trois stages, <em>trois regards</em> sur le territoire</h2>
+    </div>
+
+    <article class="card feature reveal">
+      <div class="feature__main">
+        <div class="feature__meta">
+          <span class="tag tag--rose" data-i18n="xp.featured">À la une</span>
+          <span data-i18n="xp.1.date">Avril – mai 2026</span><span>·</span><span>Lons-le-Saunier</span>
+        </div>
+        <h3 class="feature__title" data-i18n="xp.1.title">Mobilités, transport <em>&amp; accessibilité</em></h3>
+        <p class="feature__org" data-i18n="xp.1.org">Stagiaire · Espace Communautaire Lons Agglomération (ECLA)</p>
+        <ul class="bullets">
+          <li data-i18n="xp.1.b1">Réalisation de <b>9 diagnostics de mobilité</b> pour <b>9 entreprises</b> représentant environ <b>1 700 salariés</b>, dans le cadre du Plan de Déplacement Inter-Entreprises (PDIE).</li>
+          <li data-i18n="xp.1.b2">Traitement de données RH, géocodage et cartographie des flux domicile-travail sous QGIS.</li>
+          <li data-i18n="xp.1.b3">Identification des axes prioritaires et du potentiel de développement de lignes de covoiturage inter-entreprises.</li>
+        </ul>
+        <button type="button" class="more" data-detail="stage-ecla"><span data-i18n="more">Voir le détail</span> <span class="arr">→</span></button>
+      </div>
+      <aside class="feature__side">
+        <div class="kpi"><div class="kpi__n">9</div><div class="kpi__l" data-i18n="kpi.1">entreprises accompagnées</div></div>
+        <div class="kpi"><div class="kpi__n">~1 700</div><div class="kpi__l" data-i18n="kpi.2">salariés couverts par le PDIE</div></div>
+        <div class="kpi"><div class="kpi__n">QGIS</div><div class="kpi__l" data-i18n="kpi.3">géocodage &amp; cartographie des flux</div></div>
+      </aside>
+    </article>
+
+    <div class="xp__grid">
+      <article class="card xp reveal">
+        <div class="xp__date" data-i18n="xp.2.date">Janvier – mars 2026</div>
+        <h3 class="xp__title" data-i18n="xp.2.title">Environnement &amp; cohésion sociale</h3>
+        <p class="xp__org" data-i18n="xp.2.org">Stagiaire · SPL SEGAPAL</p>
+        <ul class="bullets">
+          <li data-i18n="xp.2.b1">Suivi d'actions d'éducation à l'environnement.</li>
+          <li data-i18n="xp.2.b2">Contribution à la mise à jour des fiches « Journées familles » avec la chargée de cohésion sociale et la CAF du Rhône.</li>
+          <li data-i18n="xp.2.b3">Observation de deux chantiers jeunes Ville Vie Vacances (VVV) et analyse des enjeux de cohésion sociale pour le mémoire de recherche.</li>
+        </ul>
+        <button type="button" class="more" data-detail="stage-segapal"><span data-i18n="more">Voir le détail</span> <span class="arr">→</span></button>
+      </article>
+      <article class="card xp reveal d1">
+        <div class="xp__date" data-i18n="xp.3.date">Mai – juillet 2025</div>
+        <h3 class="xp__title" data-i18n="xp.3.title">Géolocalisation &amp; valorisation de fonds iconographiques</h3>
+        <p class="xp__org" data-i18n="xp.3.org">Stagiaire · Musée Gadagne, Lyon</p>
+        <ul class="bullets">
+          <li data-i18n="xp.3.b1">Reconstitution de vues historiques et analyse morphologique du tissu urbain lyonnais.</li>
+          <li data-i18n="xp.3.b2">Intégration des données sous QGIS et diffusion sur Data Grand Lyon et Wikimedia Commons.</li>
+        </ul>
+        <button type="button" class="more" data-detail="stage-gadagne"><span data-i18n="more">Voir le détail</span> <span class="arr">→</span></button>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJETS ============ -->
+<section class="section" id="projects">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow" data-i18n="pj.eyebrow">Projets universitaires</span>
+      <h2 class="title" data-i18n="pj.title">Lire la ville, <em>quartier par quartier</em></h2>
+      <p class="lede" data-i18n="pj.lede">Mémoire de recherche, diagnostics et ateliers de projet menés sur le territoire de la Métropole de Lyon.</p>
+    </div>
+
+    <article class="card memoire reveal">
+      <div class="memoire__left">
+        <span class="tag" data-i18n="pj.mem.tag">Mémoire de recherche · Licence 3</span>
+        <p class="memoire__q" data-i18n="pj.mem.title">Le Grand Parc de Miribel-Jonage comme outil opérationnel de la Politique de la Ville : appropriation territoriale et cohésion sociale des jeunes issus de quartiers prioritaires</p>
+        <svg viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#c98b9b" stroke-width="1"><circle cx="100" cy="100" r="90"/><circle cx="100" cy="100" r="70"/><circle cx="100" cy="100" r="50"/><circle cx="100" cy="100" r="30"/><circle cx="100" cy="100" r="10"/></g></svg>
+      </div>
+      <div class="memoire__right">
+        <ul class="bullets">
+          <li data-i18n="pj.mem.b1">Étude du dispositif Ville Vie Vacances (VVV) et de son rôle dans l'appropriation d'un espace naturel périurbain par les jeunes issus de quartiers prioritaires.</li>
+          <li data-i18n="pj.mem.b2">Entretiens semi-directifs auprès d'acteurs institutionnels, de structures sociales et de professionnels, et recueil de témoignages de jeunes participants.</li>
+          <li data-i18n="pj.mem.b3">Observation de chantiers éducatifs et analyse des effets du dispositif sur la cohésion sociale et le lien des jeunes au territoire.</li>
+        </ul>
+        <div class="memoire__kpis">
+          <div><b>12</b><span data-i18n="pj.mem.k1">entretiens semi-directifs</span></div>
+          <div><b>15</b><span data-i18n="pj.mem.k2">jeunes interrogés</span></div>
+        </div>
+        <button type="button" class="more" data-detail="memoire"><span data-i18n="more">Voir le détail</span> <span class="arr">→</span></button>
+      </div>
+    </article>
+
+    <div class="projects">
+      <article class="card project project--wide reveal">
+        <div class="project__head">
+          <span class="tag tag--rose" data-i18n="pj.7.tag">Atelier de projet · M1</span>
+          <h3 class="project__title" data-i18n="pj.7.title">Bien habiter à Meyzieu</h3>
+          <span style="font-size:.88rem;color:var(--ink-faint)" data-i18n="pj.7.client">Commanditaire : Ville de Meyzieu</span>
+        <button type="button" class="more" data-detail="atelier-meyzieu"><span data-i18n="more">Voir le détail</span> <span class="arr">→</span></button>
+        </div>
+        <ul class="bullets">
+          <li data-i18n="pj.7.b1">Diagnostic territorial des formes urbaines, architecturales et paysagères de la commune.</li>
+          <li data-i18n="pj.7.b2">Identification des enjeux liés à l'habitat, au cadre de vie, au patrimoine et à la transition écologique.</li>
+        </ul>
+      </article>
+      <article class="card project reveal">
+        <span class="project__n">01</span>
+        <span class="tag" data-i18n="pj.1.tag">Diagnostic</span>
+        <h3 class="project__title" data-i18n="pj.1.title">Zone industrielle de Meyzieu</h3>
+        <p data-i18n="pj.1.p">Diagnostic territorial réalisé à partir d'observations de terrain et d'entretiens.</p>
+        <button type="button" class="more" data-detail="zi-meyzieu"><span data-i18n="more">Voir le détail</span> <span class="arr">→</span></button>
+      </article>
+      <article class="card project reveal d1">
+        <span class="project__n">02</span>
+        <span class="tag" data-i18n="pj.2.tag">Renouvellement urbain</span>
+        <h3 class="project__title">La Duchère</h3>
+        <p data-i18n="pj.2.p">Étude du renouvellement urbain, des acteurs et des enjeux liés à l'habitat, à la mixité sociale et aux espaces publics.</p>
+        <button type="button" class="more" data-detail="la-duchere"><span data-i18n="more">Voir le détail</span> <span class="arr">→</span></button>
+      </article>
+      <article class="card project reveal d2">
+        <span class="project__n">03</span>
+        <span class="tag" data-i18n="pj.3.tag">Écoquartier</span>
+        <h3 class="project__title">Lyon Confluence</h3>
+        <p data-i18n="pj.3.p">Étude de la reconversion d'une ancienne zone industrialo-portuaire en écoquartier.</p>
+        <button type="button" class="more" data-detail="lyon-confluence"><span data-i18n="more">Voir le détail</span> <span class="arr">→</span></button>
+      </article>
+      <article class="card project reveal">
+        <span class="project__n">04</span>
+        <span class="tag" data-i18n="pj.4.tag">Morphologie urbaine</span>
+        <h3 class="project__title">Part-Dieu</h3>
+        <p data-i18n="pj.4.p">Analyse diachronique des évolutions morphologiques du quartier entre 1984 et 2022.</p>
+        <button type="button" class="more" data-detail="part-dieu"><span data-i18n="more">Voir le détail</span> <span class="arr">→</span></button>
+      </article>
+      <article class="card project reveal d1">
+        <span class="project__n">05</span>
+        <span class="tag" data-i18n="pj.5.tag">Mobilités · Espace public</span>
+        <h3 class="project__title" data-i18n="pj.5.title">Quartier Jean Macé</h3>
+        <p data-i18n="pj.5.p">Étude des mobilités et des usages de l'espace public dans le quartier.</p>
+        <button type="button" class="more" data-detail="jean-mace"><span data-i18n="more">Voir le détail</span> <span class="arr">→</span></button>
+      </article>
+      <article class="card project reveal d2">
+        <span class="project__n">06</span>
+        <span class="tag" data-i18n="pj.6.tag">Habitat</span>
+        <h3 class="project__title" data-i18n="pj.6.title">Logement étudiant</h3>
+        <p data-i18n="pj.6.p">Élaboration d'un cahier des charges sur les besoins en logement étudiant à l'échelle de la Métropole de Lyon.</p>
+        <button type="button" class="more" data-detail="logement-etudiant"><span data-i18n="more">Voir le détail</span> <span class="arr">→</span></button>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INTÉRÊTS ============ -->
+<section class="section" id="interests">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow" data-i18n="int.eyebrow">Centres d'intérêt</span>
+      <h2 class="title" data-i18n="int.title">En dehors <em>des cartes</em></h2>
+    </div>
+    <div class="interests">
+      <div class="card interest reveal"><svg viewBox="0 0 40 40"><rect x="5" y="11" width="30" height="21" rx="4"/><circle cx="20" cy="21.5" r="6"/><path d="M14 11l2.5-4h7L26 11"/></svg><span data-i18n="int.1">Photographie</span></div>
+      <div class="card interest reveal d1"><svg viewBox="0 0 40 40"><path d="M6 34h28M9 34V16l11-9 11 9v18M15 34v-9h10v9M14 19h3M23 19h3"/></svg><span data-i18n="int.2">Architecture</span></div>
+      <div class="card interest reveal d2"><svg viewBox="0 0 40 40"><path d="M4 26c3 0 3-2.5 6-2.5s3 2.5 6 2.5 3-2.5 6-2.5 3 2.5 6 2.5 3-2.5 6-2.5M4 32c3 0 3-2.5 6-2.5s3 2.5 6 2.5 3-2.5 6-2.5 3 2.5 6 2.5 3-2.5 6-2.5"/><circle cx="25" cy="10" r="3"/><path d="M12 20l7-6 6 4"/></svg><span data-i18n="int.3">Natation</span></div>
+      <div class="card interest reveal d3"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="14"/><path d="M6 20h28M20 6c4 4 6 9 6 14s-2 10-6 14c-4-4-6-9-6-14s2-10 6-14z"/></svg><span data-i18n="int.4">Voyages</span></div>
+      <div class="card interest reveal d4"><svg viewBox="0 0 40 40"><path d="M27 6l7 7-18 18-9 2 2-9z"/><path d="M23 10l7 7"/></svg><span data-i18n="int.5">Dessin</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="card contact__box reveal">
+      <span class="eyebrow" data-i18n="ct.eyebrow">Contact</span>
+      <h2 class="contact__title" data-i18n="ct.title">Construisons ensemble des territoires <em>où il fait bon vivre.</em></h2>
+      <p class="contact__lede" data-i18n="ct.lede">Je suis à la recherche d'un stage de 3 à 6 mois à partir de mars 2027. N'hésitez pas à me contacter.</p>
+      <div class="contact__row">
+        <div class="chan">
+          <span class="chan__ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+          <span><small>E-mail</small><b>rania.elache312@gmail.com</b></span>
+          <button type="button" class="copy" data-copy="rania.elache312@gmail.com" data-i18n="ct.copy">Copier</button>
+        </div>
+        <a class="chan" href="https://www.linkedin.com/in/rania-elache-332121332/" target="_blank" rel="noopener">
+          <span class="chan__ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 014 0v4M12 10v7"/></svg></span>
+          <span><small>LinkedIn</small><b>Rania Elache ↗</b></span>
+        </a>
+        <button type="button" class="chan" data-open-cv>
+          <span class="chan__ico"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span>
+          <span><small>CV</small><b data-i18n="ct.cv">Consulter mon CV</b></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <span class="logo">Rania <i>Elache</i></span>
+    <span data-i18n="ft.text">© 2026 · Aménagement &amp; développement durable des territoires · Lyon</span>
+  </div>
+</footer>
+
+<!-- CV -->
+<div class="modal" id="cv" aria-hidden="true" role="dialog" aria-label="CV">
+  <div class="modal__panel">
+    <div class="modal__bar">
+      <h3 data-i18n="cv.title">Curriculum vitae</h3>
+      <div class="modal__actions">
+        <a href="assets/cv-rania-elache.jpg" target="_blank" rel="noopener" data-i18n="cv.open">Ouvrir en grand ↗</a>
+        <button type="button" class="modal__close" data-close-cv aria-label="Fermer">×</button>
+      </div>
+    </div>
+    <div class="modal__body"><img src="assets/cv-rania-elache.jpg" alt="CV de Rania Elache" loading="lazy"></div>
+  </div>
+</div>
+<!-- Panneau de détail (rempli automatiquement à partir de DETAILS, dans le script) -->
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer__veil" data-close-drawer></div>
+  <aside class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="d-title">
+    <div class="drawer__top">
+      <span class="tag tag--rose" id="d-kind"></span>
+      <button type="button" class="drawer__close" data-close-drawer aria-label="Fermer">×</button>
+    </div>
+    <div class="drawer__scroll" id="d-body"></div>
+    <div class="d-nav">
+      <button type="button" id="d-prev">← <span data-i18n="d.prev">Précédent</span></button>
+      <button type="button" id="d-next"><span data-i18n="d.next">Suivant</span> →</button>
+    </div>
+  </aside>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  /* ---------- Traductions (le français est lu directement dans la page) ---------- */
+  var EN = {
+    "nav.about":"About","nav.skills":"Skills","nav.parcours":"Education","nav.xp":"Experience","nav.projects":"Projects","nav.contact":"Contact",
+    "hero.eyebrow":"Planning &amp; sustainable territories",
+    "hero.role":"<strong>Master's student (M1) in Spatial Planning and Sustainable Territorial Development</strong> at Université Jean Moulin Lyon&nbsp;3.",
+    "hero.seek":"Looking for a 3 to 6-month internship in urban planning, urban regeneration, housing, mobility and public spaces.",
+    "hero.cta1":"Get in touch","hero.cta2":"View my CV",
+    "hero.f1":"Available from <b>March 2027</b>","hero.f2":"Based in <b>Lyon</b>","hero.f3":"FR · EN <b>C1</b> · ES <b>B2</b>","hero.scroll":"Scroll",
+    "about.eyebrow":"About","about.title":"Planning places <em>with people in mind</em>",
+    "about.quote":"“I want to contribute to projects that <em>improve everyday living environments</em> and support sustainable territorial development.”",
+    "about.p1":"I am a first-year Master's student in Spatial Planning and Sustainable Territorial Development (ADDT) at Université Jean Moulin Lyon 3, looking for a 3 to 6-month internship in territorial planning.",
+    "about.p2":"Through my studies and work experience, I have built skills in territorial diagnosis, analysis of how spaces are used, field surveys and project management, which I am keen to keep developing.",
+    "about.l1":"City","about.v1":"Lyon","about.l2":"Looking for","about.v2":"3 to 6-month internship","about.l3":"Available","about.v3":"March 2027","about.l4":"Mobility","about.v4":"Driving licence",
+    "stat.1":"internships in planning, environment and heritage","stat.2":"workplace mobility assessments carried out","stat.3":"employees covered by the travel plan","stat.4":"semi-structured interviews for my dissertation",
+    "skills.eyebrow":"Skills","skills.title":"From the field <em>to the map</em>",
+    "skills.lede":"Observe, ask, analyse, then represent: a toolkit that supports every stage of a territorial project.",
+    "skills.h1":"Expertise","skills.s1":"Methods and approaches",
+    "k.1":"Territorial diagnosis","k.2":"Analysis of how spaces are used","k.3":"Design and regeneration of public spaces","k.4":"Analysis of territorial public policy",
+    "k.5":"Planning documents (PLU, PLUi, SCoT, SRADDET)","k.6":"Strategic analysis (SWOT)","k.7":"Field surveys and interviews (qual &amp; quant)",
+    "k.8":"Project management and follow-up","k.9":"Coordinating local stakeholders","k.10":"Data processing","k.11":"Cartography",
+    "skills.h2":"Software","skills.s2":"Tools I use","tools.c1":"GIS &amp; mapping","tools.c2":"Graphic design &amp; layout","tools.c3":"Surveys &amp; office",
+    "tools.adv":"Advanced","tools.mid":"Intermediate",
+    "lang.fr":"French","lang.en":"English","lang.es":"Spanish",
+    "par.eyebrow":"Education","par.title":"An education <em>rooted in Lyon</em>",
+    "par.m1":"Master 1 in Territorial Management and Local Development",
+    "par.m1s":"Spatial Planning and Sustainable Territorial Development track (ADDT) · Université Jean Moulin Lyon 3",
+    "par.t1":"Spatial planning","par.t2":"Geomatics","par.t3":"Urban planning","par.t4":"Ecological transition","par.t5":"Public policy","par.t6":"Territorial diagnosis",
+    "par.l3":"Bachelor's in Geography and Planning","par.l3s":"Université Jean Moulin Lyon 3","par.mention":"Graduated with honours (mention assez bien)",
+    "xp.eyebrow":"Work experience","xp.title":"Three internships, <em>three perspectives</em> on the territory",
+    "xp.featured":"Featured","xp.1.date":"April – May 2026",
+    "xp.1.title":"Mobility, transport <em>&amp; accessibility</em>","xp.1.org":"Intern · Espace Communautaire Lons Agglomération (ECLA)",
+    "xp.1.b1":"Carried out <b>9 mobility assessments</b> for <b>9 companies</b> employing around <b>1,700 people</b>, as part of a multi-employer travel plan (PDIE).",
+    "xp.1.b2":"Processed HR data, geocoded addresses and mapped home-to-work commuting flows in QGIS.",
+    "xp.1.b3":"Identified priority corridors and the potential for shared carpooling routes between companies.",
+    "kpi.1":"companies supported","kpi.2":"employees covered by the plan","kpi.3":"geocoding &amp; flow mapping",
+    "xp.2.date":"January – March 2026","xp.2.title":"Environment &amp; social cohesion","xp.2.org":"Intern · SPL SEGAPAL",
+    "xp.2.b1":"Followed environmental education activities.",
+    "xp.2.b2":"Helped update the “Family Days” information sheets with the social cohesion officer and the CAF du Rhône.",
+    "xp.2.b3":"Observed two Ville Vie Vacances (VVV) youth work projects and analysed their social cohesion stakes for my research dissertation.",
+    "xp.3.date":"May – July 2025","xp.3.title":"Geolocating &amp; showcasing image collections","xp.3.org":"Intern · Musée Gadagne, Lyon",
+    "xp.3.b1":"Reconstructed historical views and analysed the morphology of Lyon's urban fabric.",
+    "xp.3.b2":"Integrated the data in QGIS and published it on Data Grand Lyon and Wikimedia Commons.",
+    "pj.eyebrow":"University projects","pj.title":"Reading the city, <em>one district at a time</em>",
+    "pj.lede":"Research dissertation, territorial assessments and design studios carried out across the Lyon metropolitan area.",
+    "pj.mem.tag":"Research dissertation · Bachelor's year 3",
+    "pj.mem.title":"The Grand Parc de Miribel-Jonage as an operational tool of urban policy: territorial appropriation and social cohesion among young people from priority neighbourhoods",
+    "pj.mem.b1":"Studied the Ville Vie Vacances (VVV) programme and its role in helping young people from priority neighbourhoods make a peri-urban natural area their own.",
+    "pj.mem.b2":"Conducted semi-structured interviews with institutional stakeholders, social organisations and professionals, and gathered accounts from young participants.",
+    "pj.mem.b3":"Observed youth work projects and analysed the programme's effects on social cohesion and on young people's relationship with the area.",
+    "pj.mem.k1":"semi-structured interviews","pj.mem.k2":"young people interviewed",
+    "pj.7.tag":"Design studio · M1","pj.7.title":"Living well in Meyzieu","pj.7.client":"Client: City of Meyzieu",
+    "pj.7.b1":"Territorial assessment of the town's urban, architectural and landscape forms.",
+    "pj.7.b2":"Identified the key issues around housing, quality of life, heritage and the ecological transition.",
+    "pj.1.tag":"Assessment","pj.1.title":"Meyzieu industrial area","pj.1.p":"Territorial assessment based on field observation and interviews.",
+    "pj.2.tag":"Urban regeneration","pj.2.p":"Study of urban regeneration, its stakeholders and the issues of housing, social mix and public spaces.",
+    "pj.3.tag":"Eco-district","pj.3.p":"Study of how a former industrial port area was converted into an eco-district.",
+    "pj.4.tag":"Urban morphology","pj.4.p":"Diachronic analysis of the district's morphological changes between 1984 and 2022.",
+    "pj.5.tag":"Mobility · Public space","pj.5.title":"Jean Macé district","pj.5.p":"Study of mobility and the uses of public space in the district.",
+    "pj.6.tag":"Housing","pj.6.title":"Student housing","pj.6.p":"Drafted specifications on student housing needs across the Lyon metropolitan area.",
+    "int.eyebrow":"Interests","int.title":"Beyond <em>the maps</em>",
+    "int.1":"Photography","int.2":"Architecture","int.3":"Swimming","int.4":"Travel","int.5":"Drawing",
+    "ct.eyebrow":"Contact","ct.title":"Let's shape places <em>where life feels good.</em>",
+    "ct.lede":"I am looking for a 3 to 6-month internship starting in March 2027. Feel free to get in touch.",
+    "ct.copy":"Copy","more":"View details","d.prev":"Previous","d.next":"Next","ct.cv":"View my CV",
+    "ft.text":"© 2026 · Spatial planning &amp; sustainable territorial development · Lyon",
+    "cv.title":"Curriculum vitae","cv.open":"Open full size ↗"
+  };
+  var nodes = document.querySelectorAll("[data-i18n]");
+  var FR = {};
+  nodes.forEach(function(el){ FR[el.getAttribute("data-i18n")] = el.innerHTML; });
+  var MSG = { fr:{copied:"Adresse copiée", fail:"Copie impossible : sélectionnez l'adresse"}, en:{copied:"Address copied", fail:"Couldn't copy: please select the address"} };
+  var current = "fr";
+  function setLang(l){
+    current = l;
+    var dict = l === "en" ? EN : FR;
+    nodes.forEach(function(el){
+      var k = el.getAttribute("data-i18n");
+      if (dict[k] !== undefined) el.innerHTML = dict[k];
+    });
+    document.documentElement.lang = l;
+    document.title = l === "en" ? "Rania Elache — Planning & territories" : "Rania Elache — Aménagement & territoires";
+    document.querySelectorAll(".lang button").forEach(function(b){ b.classList.toggle("is-on", b.dataset.lang === l); });
+    try { localStorage.setItem("rania-lang", l); } catch(e){}
+    document.dispatchEvent(new CustomEvent("langchange", {detail:l}));
+  }
+  document.querySelectorAll(".lang button").forEach(function(b){
+    b.addEventListener("click", function(){ setLang(b.dataset.lang); });
+  });
+  try { var saved = localStorage.getItem("rania-lang"); if (saved === "en") setLang("en"); } catch(e){}
+
+  /* ---------- En-tête & menu mobile ---------- */
+  var header = document.getElementById("header");
+  var menu = document.getElementById("menu"), toggle = document.getElementById("toggle");
+  function onScroll(){ header.classList.toggle("is-scrolled", window.scrollY > 20); }
+  window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+  toggle.addEventListener("click", function(){ menu.classList.toggle("is-open"); toggle.classList.toggle("is-open"); });
+  menu.querySelectorAll(".nav__link").forEach(function(a){
+    a.addEventListener("click", function(){ menu.classList.remove("is-open"); toggle.classList.remove("is-open"); });
+  });
+
+  /* ---------- Lien actif selon la section ---------- */
+  var links = document.querySelectorAll(".nav__link");
+  var spy = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting){
+        links.forEach(function(l){ l.classList.toggle("is-active", l.getAttribute("href") === "#" + e.target.id); });
+      }
+    });
+  }, {rootMargin:"-45% 0px -50% 0px"});
+  document.querySelectorAll("main section[id]").forEach(function(s){ spy.observe(s); });
+
+  /* ---------- Apparitions au défilement, compteurs, barres ---------- */
+  function countUp(el){
+    var target = +el.dataset.count, pre = el.dataset.prefix || "", t0 = null, dur = 1600;
+    function fmt(n){ return n >= 1000 ? n.toLocaleString(current === "en" ? "en-GB" : "fr-FR") : String(n); }
+    function step(ts){
+      if (!t0) t0 = ts;
+      var p = Math.min((ts - t0) / dur, 1), eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = pre + fmt(Math.round(target * eased));
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (!e.isIntersecting) return;
+      var el = e.target;
+      el.classList.add("is-in");
+      el.querySelectorAll("[data-count]").forEach(countUp);
+      el.querySelectorAll(".bar i").forEach(function(b){ b.style.width = b.dataset.w + "%"; });
+      io.unobserve(el);
+    });
+  }, {threshold:.14});
+  document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+
+  /* ---------- Fenêtre CV ---------- */
+  var modal = document.getElementById("cv");
+  function openCV(){ modal.classList.add("is-open"); modal.setAttribute("aria-hidden","false"); document.body.style.overflow = "hidden"; }
+  function closeCV(){ modal.classList.remove("is-open"); modal.setAttribute("aria-hidden","true"); document.body.style.overflow = ""; }
+  document.querySelectorAll("[data-open-cv]").forEach(function(b){ b.addEventListener("click", openCV); });
+  document.querySelectorAll("[data-close-cv]").forEach(function(b){ b.addEventListener("click", closeCV); });
+  modal.addEventListener("click", function(e){ if (e.target === modal) closeCV(); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && modal.classList.contains("is-open")) closeCV(); });
+
+  /* ---------- Copier l'e-mail ---------- */
+  var toast = document.getElementById("toast"), tTimer;
+  function showToast(txt){ toast.textContent = txt; toast.classList.add("is-on"); clearTimeout(tTimer); tTimer = setTimeout(function(){ toast.classList.remove("is-on"); }, 2200); }
+  document.querySelectorAll("[data-copy]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var v = b.dataset.copy;
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(v).then(function(){ showToast(MSG[current].copied); }, function(){ showToast(MSG[current].fail); });
+      } else { showToast(MSG[current].fail); }
+    });
+  });
+})();
+</script>
+<script>
+/* =====================================================================
+   DÉTAILS DES STAGES ET PROJETS
+   ---------------------------------------------------------------------
+   Chaque bloc ci-dessous correspond à un bouton « Voir le détail ».
+   Pour ajouter un document (rapport, mémoire, dossier…) :
+     1. mets le fichier PDF dans le dossier  assets/docs/
+     2. écris son chemin dans  file: ""  → ex.  file: "assets/docs/rapport-stage-ecla.pdf"
+   Tant que file est vide, le site affiche « Disponible sur demande ».
+   Pour ajouter des images : mets-les dans assets/img/ et remplis  images: [ ... ]
+     ex. { src: "assets/img/duchere-1.jpg", fr: "Légende", en: "Caption" }
+   Pour ajouter un lien : links: [ { fr: "Voir sur Wikimedia", en: "View on Wikimedia", url: "https://..." } ]
+   ===================================================================== */
+var DETAILS = {
+  "stage-ecla": {
+    kind: { fr: "Stage", en: "Internship" },
+    title: { fr: "Mobilités, transport & accessibilité", en: "Mobility, transport & accessibility" },
+    meta: [ { fr: "Avril – mai 2026", en: "April – May 2026" }, { fr: "Lons-le-Saunier", en: "Lons-le-Saunier" }, { fr: "Espace Communautaire Lons Agglomération (ECLA)", en: "Espace Communautaire Lons Agglomération (ECLA)" } ],
+    kpis: [ { n: "9", fr: "diagnostics de mobilité", en: "mobility assessments" }, { n: "9", fr: "entreprises", en: "companies" }, { n: "~1 700", fr: "salariés concernés", en: "employees covered" } ],
+    context: {
+      fr: ["Stage réalisé dans le cadre du Plan de Déplacement Inter-Entreprises (PDIE) de l'agglomération, qui porte sur les déplacements domicile-travail des salariés de 9 entreprises du territoire."],
+      en: ["Internship carried out as part of the conurbation's multi-employer travel plan (PDIE), which looks at the home-to-work journeys of employees from 9 local companies."]
+    },
+    missions: {
+      fr: ["Réalisation de 9 diagnostics de mobilité pour 9 entreprises représentant environ 1 700 salariés.", "Traitement de données RH, géocodage et cartographie des flux domicile-travail sous QGIS.", "Identification des axes prioritaires et du potentiel de développement de lignes de covoiturage inter-entreprises."],
+      en: ["Carried out 9 mobility assessments for 9 companies employing around 1,700 people.", "Processed HR data, geocoded addresses and mapped home-to-work commuting flows in QGIS.", "Identified priority corridors and the potential for shared carpooling routes between companies."]
+    },
+    tools: { fr: ["QGIS", "Géocodage", "Cartographie des flux", "Traitement de données", "Diagnostic de mobilité"], en: ["QGIS", "Geocoding", "Flow mapping", "Data processing", "Mobility assessment"] },
+    images: [],
+    docs: [ { fr: "Rapport de stage", en: "Internship report", file: "" } ],
+    links: []
+  },
+
+  "stage-segapal": {
+    kind: { fr: "Stage", en: "Internship" },
+    title: { fr: "Environnement & cohésion sociale", en: "Environment & social cohesion" },
+    meta: [ { fr: "Janvier – mars 2026", en: "January – March 2026" }, { fr: "SPL SEGAPAL", en: "SPL SEGAPAL" } ],
+    kpis: [],
+    context: {
+      fr: ["Stage au croisement de l'éducation à l'environnement et de la cohésion sociale, en lien avec la chargée de cohésion sociale et la CAF du Rhône. Les observations menées pendant ce stage ont nourri mon mémoire de recherche."],
+      en: ["An internship at the crossroads of environmental education and social cohesion, working with the social cohesion officer and the CAF du Rhône. My observations during this internship fed into my research dissertation."]
+    },
+    missions: {
+      fr: ["Suivi d'actions d'éducation à l'environnement.", "Contribution à la mise à jour des fiches « Journées familles » avec la chargée de cohésion sociale et la CAF du Rhône.", "Observation de deux chantiers jeunes Ville Vie Vacances (VVV) et analyse des enjeux de cohésion sociale."],
+      en: ["Followed environmental education activities.", "Helped update the “Family Days” information sheets with the social cohesion officer and the CAF du Rhône.", "Observed two Ville Vie Vacances (VVV) youth work projects and analysed their social cohesion stakes."]
+    },
+    tools: { fr: ["Éducation à l'environnement", "Cohésion sociale", "Observation de terrain", "Travail partenarial"], en: ["Environmental education", "Social cohesion", "Field observation", "Partnership work"] },
+    images: [],
+    docs: [ { fr: "Rapport de stage", en: "Internship report", file: "" } ],
+    links: [],
+    related: "memoire"
+  },
+
+  "stage-gadagne": {
+    kind: { fr: "Stage", en: "Internship" },
+    title: { fr: "Géolocalisation & valorisation de fonds iconographiques", en: "Geolocating & showcasing image collections" },
+    meta: [ { fr: "Mai – juillet 2025", en: "May – July 2025" }, { fr: "Musée Gadagne, Lyon", en: "Musée Gadagne, Lyon" } ],
+    kpis: [],
+    context: {
+      fr: ["Stage consacré aux fonds iconographiques du musée : situer des vues anciennes de Lyon pour lire l'évolution du tissu urbain, puis rendre ces données accessibles en ligne."],
+      en: ["An internship focused on the museum's image collections: locating historical views of Lyon to read how the urban fabric has changed, then making this data available online."]
+    },
+    missions: {
+      fr: ["Reconstitution de vues historiques et analyse morphologique du tissu urbain lyonnais.", "Intégration des données sous QGIS.", "Diffusion des données sur Data Grand Lyon et Wikimedia Commons."],
+      en: ["Reconstructed historical views and analysed the morphology of Lyon's urban fabric.", "Integrated the data in QGIS.", "Published the data on Data Grand Lyon and Wikimedia Commons."]
+    },
+    tools: { fr: ["QGIS", "Géolocalisation", "Morphologie urbaine", "Open data", "Wikimedia Commons"], en: ["QGIS", "Geolocation", "Urban morphology", "Open data", "Wikimedia Commons"] },
+    images: [],
+    docs: [ { fr: "Rapport de stage", en: "Internship report", file: "" } ],
+    links: []
+  },
+
+  "memoire": {
+    kind: { fr: "Mémoire de recherche · Licence 3", en: "Research dissertation · Bachelor's year 3" },
+    title: { fr: "Le Grand Parc de Miribel-Jonage comme outil opérationnel de la Politique de la Ville", en: "The Grand Parc de Miribel-Jonage as an operational tool of urban policy" },
+    meta: [ { fr: "Appropriation territoriale et cohésion sociale des jeunes issus de quartiers prioritaires", en: "Territorial appropriation and social cohesion among young people from priority neighbourhoods" } ],
+    kpis: [ { n: "12", fr: "entretiens semi-directifs", en: "semi-structured interviews" }, { n: "15", fr: "jeunes interrogés", en: "young people interviewed" } ],
+    context: {
+      fr: ["Ce mémoire étudie le dispositif Ville Vie Vacances (VVV) et son rôle dans l'appropriation d'un espace naturel périurbain, le Grand Parc de Miribel-Jonage, par les jeunes issus de quartiers prioritaires."],
+      en: ["This dissertation studies the Ville Vie Vacances (VVV) programme and its role in helping young people from priority neighbourhoods make a peri-urban natural area, the Grand Parc de Miribel-Jonage, their own."]
+    },
+    missions: {
+      fr: ["Réalisation de 12 entretiens semi-directifs auprès d'acteurs institutionnels, de structures sociales et de professionnels.", "Recueil de témoignages auprès de 15 jeunes participants.", "Observation de chantiers éducatifs et analyse des effets du dispositif sur la cohésion sociale et la relation des jeunes au territoire."],
+      en: ["Conducted 12 semi-structured interviews with institutional stakeholders, social organisations and professionals.", "Gathered accounts from 15 young participants.", "Observed youth work projects and analysed the programme's effects on social cohesion and on young people's relationship with the area."]
+    },
+    tools: { fr: ["Entretiens semi-directifs", "Observation participante", "Politique de la Ville", "Analyse qualitative"], en: ["Semi-structured interviews", "Participant observation", "Urban policy", "Qualitative analysis"] },
+    images: [],
+    docs: [ { fr: "Mémoire (PDF)", en: "Dissertation (PDF)", file: "" } ],
+    links: [],
+    related: "stage-segapal"
+  },
+
+  "atelier-meyzieu": {
+    kind: { fr: "Atelier de projet · M1", en: "Design studio · M1" },
+    title: { fr: "Bien habiter à Meyzieu", en: "Living well in Meyzieu" },
+    meta: [ { fr: "Master 1 ADDT", en: "Master 1 ADDT" }, { fr: "Commanditaire : Ville de Meyzieu", en: "Client: City of Meyzieu" } ],
+    kpis: [],
+    context: {
+      fr: ["Atelier de projet de Master 1 mené pour la Ville de Meyzieu, sur la qualité de l'habitat et du cadre de vie dans la commune."],
+      en: ["A Master 1 design studio carried out for the City of Meyzieu, on the quality of housing and everyday living environments in the town."]
+    },
+    missions: {
+      fr: ["Diagnostic territorial des formes urbaines, architecturales et paysagères de la commune.", "Identification des enjeux liés à l'habitat, au cadre de vie, au patrimoine et à la transition écologique."],
+      en: ["Territorial assessment of the town's urban, architectural and landscape forms.", "Identified the key issues around housing, quality of life, heritage and the ecological transition."]
+    },
+    tools: { fr: ["Diagnostic territorial", "Formes urbaines", "Paysage", "Habitat", "Transition écologique"], en: ["Territorial assessment", "Urban form", "Landscape", "Housing", "Ecological transition"] },
+    images: [],
+    docs: [ { fr: "Dossier de diagnostic", en: "Assessment report", file: "" } ],
+    links: []
+  },
+
+  "zi-meyzieu": {
+    kind: { fr: "Diagnostic", en: "Assessment" },
+    title: { fr: "Zone industrielle de Meyzieu", en: "Meyzieu industrial area" },
+    meta: [ { fr: "Projet universitaire", en: "University project" }, { fr: "Meyzieu", en: "Meyzieu" } ],
+    kpis: [],
+    context: { fr: ["Diagnostic territorial de la zone industrielle de Meyzieu, réalisé à partir d'observations de terrain et d'entretiens."], en: ["Territorial assessment of the Meyzieu industrial area, based on field observation and interviews."] },
+    missions: { fr: [], en: [] },
+    tools: { fr: ["Diagnostic territorial", "Observation de terrain", "Entretiens"], en: ["Territorial assessment", "Field observation", "Interviews"] },
+    images: [],
+    docs: [ { fr: "Dossier du projet", en: "Project report", file: "" } ],
+    links: []
+  },
+
+  "la-duchere": {
+    kind: { fr: "Renouvellement urbain", en: "Urban regeneration" },
+    title: { fr: "La Duchère", en: "La Duchère" },
+    meta: [ { fr: "Projet universitaire", en: "University project" }, { fr: "Lyon 9e", en: "Lyon 9th district" } ],
+    kpis: [],
+    context: { fr: ["Étude du renouvellement urbain de La Duchère : ses acteurs et ses enjeux liés à l'habitat, à la mixité sociale et aux espaces publics."], en: ["Study of the urban regeneration of La Duchère: its stakeholders and the issues of housing, social mix and public spaces."] },
+    missions: { fr: [], en: [] },
+    tools: { fr: ["Renouvellement urbain", "Habitat", "Mixité sociale", "Espaces publics"], en: ["Urban regeneration", "Housing", "Social mix", "Public spaces"] },
+    images: [],
+    docs: [ { fr: "Dossier du projet", en: "Project report", file: "" } ],
+    links: []
+  },
+
+  "lyon-confluence": {
+    kind: { fr: "Écoquartier", en: "Eco-district" },
+    title: { fr: "Lyon Confluence", en: "Lyon Confluence" },
+    meta: [ { fr: "Projet universitaire", en: "University project" }, { fr: "Lyon 2e", en: "Lyon 2nd district" } ],
+    kpis: [],
+    context: { fr: ["Étude de la reconversion d'une ancienne zone industrialo-portuaire en écoquartier."], en: ["Study of how a former industrial port area was converted into an eco-district."] },
+    missions: { fr: [], en: [] },
+    tools: { fr: ["Reconversion urbaine", "Écoquartier", "Projet urbain"], en: ["Urban conversion", "Eco-district", "Urban project"] },
+    images: [],
+    docs: [ { fr: "Dossier du projet", en: "Project report", file: "" } ],
+    links: []
+  },
+
+  "part-dieu": {
+    kind: { fr: "Morphologie urbaine", en: "Urban morphology" },
+    title: { fr: "Part-Dieu", en: "Part-Dieu" },
+    meta: [ { fr: "Projet universitaire", en: "University project" }, { fr: "1984 – 2022", en: "1984 – 2022" } ],
+    kpis: [],
+    context: { fr: ["Analyse diachronique des évolutions morphologiques du quartier de la Part-Dieu entre 1984 et 2022."], en: ["Diachronic analysis of the morphological changes in the Part-Dieu district between 1984 and 2022."] },
+    missions: { fr: [], en: [] },
+    tools: { fr: ["Analyse diachronique", "Morphologie urbaine", "Cartographie"], en: ["Diachronic analysis", "Urban morphology", "Cartography"] },
+    images: [],
+    docs: [ { fr: "Dossier du projet", en: "Project report", file: "" } ],
+    links: []
+  },
+
+  "jean-mace": {
+    kind: { fr: "Mobilités · Espace public", en: "Mobility · Public space" },
+    title: { fr: "Quartier Jean Macé", en: "Jean Macé district" },
+    meta: [ { fr: "Projet universitaire", en: "University project" }, { fr: "Lyon 7e", en: "Lyon 7th district" } ],
+    kpis: [],
+    context: { fr: ["Étude des mobilités et des usages de l'espace public dans le quartier Jean Macé."], en: ["Study of mobility and the uses of public space in the Jean Macé district."] },
+    missions: { fr: [], en: [] },
+    tools: { fr: ["Mobilités", "Usages de l'espace public", "Observation de terrain"], en: ["Mobility", "Uses of public space", "Field observation"] },
+    images: [],
+    docs: [ { fr: "Dossier du projet", en: "Project report", file: "" } ],
+    links: []
+  },
+
+  "logement-etudiant": {
+    kind: { fr: "Habitat", en: "Housing" },
+    title: { fr: "Logement étudiant", en: "Student housing" },
+    meta: [ { fr: "Exercice universitaire", en: "University assignment" }, { fr: "Métropole de Lyon", en: "Lyon metropolitan area" } ],
+    kpis: [],
+    context: { fr: ["Élaboration d'un cahier des charges portant sur les besoins en logement étudiant à l'échelle de la Métropole de Lyon."], en: ["Drafted specifications on student housing needs across the Lyon metropolitan area."] },
+    missions: { fr: [], en: [] },
+    tools: { fr: ["Cahier des charges", "Habitat", "Analyse des besoins"], en: ["Specifications", "Housing", "Needs analysis"] },
+    images: [],
+    docs: [ { fr: "Cahier des charges", en: "Specifications", file: "" } ],
+    links: []
+  }
+};
+
+(function(){
+  var ORDER = Object.keys(DETAILS);
+  var UI = {
+    fr: { context: "Contexte", missions: "Ce que j'ai réalisé", tools: "Méthodes & outils", gallery: "Galerie", docs: "Documents", links: "Liens", related: "Voir aussi", soon: "Disponible sur demande", read: "Lire", dl: "Télécharger", pdf: "Document PDF", file: "Document" },
+    en: { context: "Context", missions: "What I did", tools: "Methods & tools", gallery: "Gallery", docs: "Documents", links: "Links", related: "See also", soon: "Available on request", read: "Read", dl: "Download", pdf: "PDF document", file: "Document" }
+  };
+  var drawer = document.getElementById("drawer"), body = document.getElementById("d-body"), kind = document.getElementById("d-kind");
+  var prevB = document.getElementById("d-prev"), nextB = document.getElementById("d-next");
+  var openId = null, lastFocus = null;
+  function lang(){ return document.documentElement.lang === "en" ? "en" : "fr"; }
+  function T(o){ if (!o) return ""; var l = lang(); return o[l] !== undefined ? o[l] : o.fr; }
+  function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); }
+  var ICON_DOC = '<svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>';
+  var ICON_LOCK = '<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>';
+
+  function render(id){
+    var d = DETAILS[id], u = UI[lang()], h = "";
+    kind.textContent = T(d.kind);
+    h += '<h2 class="d-title" id="d-title">' + esc(T(d.title)) + '</h2>';
+    if (d.meta && d.meta.length){ h += '<div class="d-meta">' + d.meta.map(function(m){ return "<span>" + esc(T(m)) + "</span>"; }).join("") + "</div>"; }
+    if (d.kpis && d.kpis.length){ h += '<div class="d-kpis">' + d.kpis.map(function(k){ return '<div class="d-kpi"><b>' + esc(k.n) + "</b><span>" + esc(T(k)) + "</span></div>"; }).join("") + "</div>"; }
+    var ctx = T(d.context);
+    if (ctx && ctx.length){ h += '<div class="d-sec"><div class="d-h">' + u.context + "</div>" + [].concat(ctx).map(function(p){ return "<p>" + esc(p) + "</p>"; }).join("") + "</div>"; }
+    var mis = T(d.missions);
+    if (mis && mis.length){ h += '<div class="d-sec"><div class="d-h">' + u.missions + '</div><ul class="bullets">' + mis.map(function(m){ return "<li>" + esc(m) + "</li>"; }).join("") + "</ul></div>"; }
+    var tools = T(d.tools);
+    if (tools && tools.length){ h += '<div class="d-sec"><div class="d-h">' + u.tools + '</div><div class="d-tags">' + tools.map(function(t){ return '<span class="tag">' + esc(t) + "</span>"; }).join("") + "</div></div>"; }
+    if (d.images && d.images.length){ h += '<div class="d-sec"><div class="d-h">' + u.gallery + '</div><div class="d-gallery">' + d.images.map(function(im){ var c = T(im); return '<figure><a href="' + esc(im.src) + '" target="_blank" rel="noopener"><img src="' + esc(im.src) + '" alt="' + esc(c) + '" loading="lazy"></a>' + (c ? "<figcaption>" + esc(c) + "</figcaption>" : "") + "</figure>"; }).join("") + "</div></div>"; }
+    if (d.docs && d.docs.length){
+      h += '<div class="d-sec"><div class="d-h">' + u.docs + '</div><div class="d-docs">';
+      d.docs.forEach(function(doc){
+        if (doc.file){
+          var isPdf = /\.pdf$/i.test(doc.file);
+          h += '<div class="doc"><span class="doc__ico">' + ICON_DOC + '</span><span class="doc__txt"><b>' + esc(T(doc)) + "</b><small>" + (isPdf ? u.pdf : u.file) + '</small></span><span class="doc__act"><a class="solid" href="' + esc(doc.file) + '" target="_blank" rel="noopener">' + u.read + ' ↗</a><a href="' + esc(doc.file) + '" download>' + u.dl + "</a></span></div>";
+        } else {
+          h += '<div class="doc doc--soon"><span class="doc__ico">' + ICON_LOCK + '</span><span class="doc__txt"><b>' + esc(T(doc)) + "</b><small>" + u.soon + "</small></span></div>";
+        }
+      });
+      h += "</div></div>";
+    }
+    if (d.links && d.links.length){ h += '<div class="d-sec"><div class="d-h">' + u.links + '</div><div class="d-links">' + d.links.map(function(l){ return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(T(l)) + " ↗</a>"; }).join("") + "</div></div>"; }
+    if (d.related && DETAILS[d.related]){ h += '<div class="d-sec d-related"><div class="d-h">' + u.related + '</div><button type="button" class="more" data-detail="' + d.related + '">' + esc(T(DETAILS[d.related].title)) + ' <span class="arr">→</span></button></div>'; }
+    body.innerHTML = h;
+    body.scrollTop = 0;
+    var i = ORDER.indexOf(id);
+    prevB.disabled = i <= 0; nextB.disabled = i >= ORDER.length - 1;
+  }
+  function open(id){
+    if (!DETAILS[id]) return;
+    if (!openId) lastFocus = document.activeElement;
+    openId = id; render(id);
+    drawer.classList.add("is-open"); drawer.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    setTimeout(function(){ drawer.querySelector(".drawer__close").focus({preventScroll:true}); }, 60);
+    try { history.replaceState(null, "", "#detail-" + id); } catch(e){}
+  }
+  function close(){
+    if (!openId) return;
+    openId = null;
+    drawer.classList.remove("is-open"); drawer.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    try { history.replaceState(null, "", location.pathname + location.search); } catch(e){}
+    if (lastFocus) lastFocus.focus({preventScroll:true});
+  }
+  document.addEventListener("click", function(e){
+    var b = e.target.closest("[data-detail]");
+    if (b){ e.preventDefault(); open(b.getAttribute("data-detail")); return; }
+    if (e.target.closest("[data-close-drawer]")) close();
+  });
+  prevB.addEventListener("click", function(){ var i = ORDER.indexOf(openId); if (i > 0) open(ORDER[i - 1]); });
+  nextB.addEventListener("click", function(){ var i = ORDER.indexOf(openId); if (i < ORDER.length - 1) open(ORDER[i + 1]); });
+  document.addEventListener("keydown", function(e){
+    if (!openId) return;
+    if (e.key === "Escape") close();
+    if (e.key === "ArrowRight" && !nextB.disabled) nextB.click();
+    if (e.key === "ArrowLeft" && !prevB.disabled) prevB.click();
+  });
+  document.addEventListener("langchange", function(){ if (openId) render(openId); });
+  var h = (location.hash || "").replace("#detail-", "");
+  if (h && DETAILS[h]) open(h);
+})();
+</script>
+</body>
+</html>
