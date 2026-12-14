@@ -1059,8 +1059,8 @@ var DETAILS = {
     meta: [ { fr: "Avril – mai 2026", en: "April – May 2026" }, { fr: "Lons-le-Saunier", en: "Lons-le-Saunier" }, { fr: "Espace Communautaire Lons Agglomération (ECLA)", en: "Espace Communautaire Lons Agglomération (ECLA)" } ],
     kpis: [ { n: "9", fr: "diagnostics de mobilité", en: "mobility assessments" }, { n: "9", fr: "entreprises", en: "companies" }, { n: "~1 700", fr: "salariés concernés", en: "employees covered" } ],
     context: {
-      fr: ["Stage réalisé dans le cadre du Plan de Déplacement Inter-Entreprises (PDIE) de l'agglomération, qui porte sur les déplacements domicile-travail des salariés de 9 entreprises du territoire."],
-      en: ["Internship carried out as part of the conurbation's multi-employer travel plan (PDIE), which looks at the home-to-work journeys of employees from 9 local companies."]
+      fr: ["Stage réalisé dans le cadre du Plan de Déplacement Inter-Entreprises (PDIE) de l'agglomération, qui porte sur les déplacements domicile-travail des salariés de 9 entreprises du territoire.", "Les diagnostics réalisés contiennent des données RH confidentielles : un exemple construit sur une entreprise fictive est proposé ci-dessous, avec la même méthode et la même mise en forme."],
+      en: ["Internship carried out as part of the conurbation's multi-employer travel plan (PDIE), which looks at the home-to-work journeys of employees from 9 local companies.", "The actual assessments contain confidential HR data, so a sample built on a fictional company is provided below, using the same method and layout."]
     },
     missions: {
       fr: ["Réalisation de 9 diagnostics de mobilité pour 9 entreprises représentant environ 1 700 salariés.", "Traitement de données RH, géocodage et cartographie des flux domicile-travail sous QGIS.", "Identification des axes prioritaires et du potentiel de développement de lignes de covoiturage inter-entreprises."],
@@ -1068,7 +1068,10 @@ var DETAILS = {
     },
     tools: { fr: ["QGIS", "Géocodage", "Cartographie des flux", "Traitement de données", "Diagnostic de mobilité"], en: ["QGIS", "Geocoding", "Flow mapping", "Data processing", "Mobility assessment"] },
     images: [],
-    docs: [ { fr: "Rapport de stage", en: "Internship report", file: "" } ],
+    docs: [
+      { fr: "Exemple de diagnostic mobilité", en: "Sample mobility assessment", file: "assets/docs/diagnostic-mobilite-entreprise-fictive.pdf", note: { fr: "entreprise fictive · 9 pages", en: "fictional company · 9 pages" } },
+      { fr: "Rapport de stage", en: "Internship report", file: "" }
+    ],
     links: []
   },
 
@@ -1262,9 +1265,9 @@ var DETAILS = {
       d.docs.forEach(function(doc){
         if (doc.file){
           var isPdf = /\.pdf$/i.test(doc.file);
-          h += '<div class="doc"><span class="doc__ico">' + ICON_DOC + '</span><span class="doc__txt"><b>' + esc(T(doc)) + "</b><small>" + (isPdf ? u.pdf : u.file) + '</small></span><span class="doc__act"><a class="solid" href="' + esc(doc.file) + '" target="_blank" rel="noopener">' + u.read + ' ↗</a><a href="' + esc(doc.file) + '" download>' + u.dl + "</a></span></div>";
+          h += '<div class="doc"><span class="doc__ico">' + ICON_DOC + '</span><span class="doc__txt"><b>' + esc(T(doc)) + "</b><small>" + (isPdf ? u.pdf : u.file) + (doc.note ? " · " + esc(T(doc.note)) : "") + '</small></span><span class="doc__act"><a class="solid" href="' + esc(doc.file) + '" target="_blank" rel="noopener">' + u.read + ' ↗</a><a href="' + esc(doc.file) + '" download>' + u.dl + "</a></span></div>";
         } else {
-          h += '<div class="doc doc--soon"><span class="doc__ico">' + ICON_LOCK + '</span><span class="doc__txt"><b>' + esc(T(doc)) + "</b><small>" + u.soon + "</small></span></div>";
+          h += '<div class="doc doc--soon"><span class="doc__ico">' + ICON_LOCK + '</span><span class="doc__txt"><b>' + esc(T(doc)) + "</b><small>" + (doc.note ? esc(T(doc.note)) : u.soon) + "</small></span></div>";
         }
       });
       h += "</div></div>";
