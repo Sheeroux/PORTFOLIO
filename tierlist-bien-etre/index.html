@@ -117,6 +117,21 @@ main{padding:20px 0 48px}
 @media(max-width:600px){.rk{grid-template-columns:48px minmax(0,1fr) 48px}.rk .nm{display:none}.pie{grid-template-columns:1fr;justify-items:center}}
 </style>
 <section id="v-res">
+  <style>
+  .lock{max-width:420px;margin:30px auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;text-align:center}
+  .lock h2{font-size:24px;margin-bottom:6px}
+  .lock p{color:var(--mute);margin:0 0 14px}
+  .lock form{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+  .lock input{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);flex:1 1 180px}
+  .lock .err{color:#c2654b;min-height:1.5em;margin:10px 0 0;font-size:15px}
+  </style>
+  <div class="lock" id="lock">
+    <h2>Résultats verrouillés</h2>
+    <p>Entrez le code de l'équipe pour voir les résultats.</p>
+    <form id="lockf"><input id="code" type="password" autocomplete="off" aria-label="Code d'accès" placeholder="Code"><button class="go" type="submit">Déverrouiller</button></form>
+    <p class="err" id="lockerr"></p>
+  </div>
+  <div id="resbody" hidden>
   <div class="kpis" id="kpis"></div>
   <div class="sec"><h2>Le top 4 de chaque niveau</h2><p>Les images le plus souvent choisies pour chaque niveau, avec le nombre de participants qui l'ont fait.</p></div>
   <div class="tops" id="tops"></div>
@@ -128,6 +143,7 @@ main{padding:20px 0 48px}
   <div class="tools">
     <button class="ghost" id="copy">Copier les résultats (CSV)</button>
     <span id="copied" style="align-self:center;color:var(--mute);font-size:14px"></span>
+  </div>
   </div>
 </section>
 </main>
@@ -149,6 +165,15 @@ const IM=[
  ['Amis / famille','Logement & foyer'],['Marché','Lien social'],['École buissonnière','Pédagogique'],['Covoiturage','Accessibilité'],['Bars / restaurants / cafés','Lien social']
 ].map((a,i)=>({id:i+1,name:a[0],cat:a[1],src:'img/'+String(i+1).padStart(2,'0')+'.jpg'}));
 const MAX=1;
+const CODE_HASH='ac759571653873305caa6bdd0eaf0f5f1d5794fef635f8a86379a48ca5d15fb0';
+let unlocked=false;try{unlocked=sessionStorage.getItem('tl-ok')===CODE_HASH}catch(e){}
+function showRes(){document.getElementById('lock').hidden=unlocked;document.getElementById('resbody').hidden=!unlocked}
+document.getElementById('lockf').addEventListener('submit',async e=>{e.preventDefault();
+  const v=document.getElementById('code').value.trim().toLowerCase();
+  let hx='';try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v));hx=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(err){}
+  if(hx===CODE_HASH){unlocked=true;try{sessionStorage.setItem('tl-ok',CODE_HASH)}catch(err){}showRes();results();load()}
+  else{document.getElementById('lockerr').textContent='Code incorrect.'}});
+showRes();
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const heart=col=>`<svg width="22" height="20" viewBox="0 0 11 10" shape-rendering="crispEdges" aria-hidden="true"><path fill="#1b1b1b" d="M1 0h3v1h1v1h1V1h1V0h3v1h1v4h-1v1H9v1H8v1H7v1H6v1H5V9H4V8H3V7H2V6H1V5H0V1h1z"/><path fill="${col}" d="M1 1h3v1h1v1h1V2h1V1h3v4H9v1H8v1H7v1H6v1H5V8H4V7H3V6H2V5H1z"/><path fill="#fff" opacity=".7" d="M2 2h1v1H2z"/></svg>`;
@@ -241,7 +266,7 @@ $('#send').onclick=async()=>{
   if(!ready)return;$('#send').disabled=true;$('#msg').textContent='Envoi…';
   try{const r=await fetch(API,{method:'POST',body:JSON.stringify({id:me,p:place})});const j=await r.json();
     if(!j.ok)throw new Error(j.error||'refusé');mine=true;
-    $('#msg').textContent='Merci ! Votre classement est enregistré. Allez voir l’onglet Résultats.';$('#send').disabled=false;load();
+    $('#msg').textContent='Merci ! Votre classement est enregistré.';$('#send').disabled=false;load();
   }catch(e){$('#msg').textContent='Envoi impossible ('+(e.message||'réseau')+'). Réessayez dans un instant.';$('#send').disabled=false}
 };
 dbMsg=ready?'Chargement…':'Site pas encore relié au Google Sheet (variable API).';
