@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tier list bien-être — campagne forestière</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf7f1,#16201a);--card:light-dark(#fff,#1f2b23);--ink:light-dark(#1d2a22,#eef2ec);--mute:light-dark(#5d6b62,#a9b6ad);--zone:light-dark(#bfe8cb,#28432f);--line:light-dark(#e4ddd2,#33433a);
+--s:#81b9c2;--c:#9dc16f;--i:#f0d985;--t:#f5a585;--peach:linear-gradient(90deg,#efb173,#ffad8c 55%,#e9b07c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:12px;border:0;padding:0 18px}
+button:focus-visible,.img:focus-visible,.zone:focus-visible{outline:3px solid #2f6f4a;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--peach);color:#fff;padding:22px 0 0}
+header h1{font-size:clamp(26px,4.6vw,44px);font-weight:700;text-shadow:0 1px 0 rgba(120,60,20,.25)}
+header p{margin:8px 0 16px;max-width:68ch;color:#fff;font-size:17px}
+.tabs{display:flex;gap:6px}
+.tabs button{background:rgba(255,255,255,.28);color:#fff;border-radius:12px 12px 0 0;font-weight:700}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+</style>
+<header>
+  <div class="wrap">
+    <h1>Quel niveau de bien-être évoque en vous cette image ?</h1>
+    <p>Campagne forestière : choisissez les images qui vous parlent le plus et placez-les dans la légende. <b>4 images maximum par niveau</b>, au moins une dans chaque.</p>
+    <div class="tabs" role="tablist">
+      <button id="tab-vote" role="tab" aria-selected="true">Participer</button>
+      <button id="tab-res" role="tab" aria-selected="false">Résultats</button>
+    </div>
+  </div>
+</header>
+
+<style>
+main{padding:20px 0 48px}
+.board{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:10px;align-items:stretch}
+.lab{border-radius:12px;color:#fff;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 6px;text-align:center;font-size:17px;text-shadow:0 1px 1px rgba(0,0,0,.18)}
+.lab small{display:block;font-weight:500;font-size:13px;opacity:.95}
+.hearts{display:flex;gap:6px;margin-top:4px}
+.zone{background:var(--zone);border-radius:14px;min-height:108px;padding:8px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;border:3px dashed transparent;transition:border-color .15s}
+.zone.ready{border-color:#2f6f4a;cursor:pointer}
+.zone.full{opacity:.75}
+.slot{border-radius:10px;border:2px dashed light-dark(rgba(47,111,74,.25),rgba(255,255,255,.15));aspect-ratio:4/3}
+.img{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:4/3;cursor:grab;background:#ccc;border:3px solid transparent;transition:transform .12s}
+.img img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.img.sel{border-color:#ff7a45;transform:scale(1.04);box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.img span{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.7));color:#fff;font-size:13px;padding:14px 6px 4px;line-height:1.2}
+.pool-h{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin:26px 0 10px}
+.pool-h h2{font-size:22px}
+.pool-h p{margin:0;color:var(--mute);font-size:15px}
+.pool{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;min-height:60px;padding:10px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.bar{position:sticky;bottom:0;margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;box-shadow:0 -6px 20px rgba(0,0,0,.08)}
+.bar .msg{flex:1 1 220px;font-size:15px;color:var(--mute)}
+.go{background:#2f6f4a;color:#fff;font-weight:700}
+.go:disabled{background:#9aa79f;cursor:not-allowed}
+.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+@media(max-width:640px){.row{grid-template-columns:1fr}.lab{flex-direction:row;gap:10px;justify-content:flex-start;padding:8px 12px}.hearts{margin:0}.lab small{display:none}.zone{min-height:80px}.pool{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<main class="wrap">
+<section id="v-vote">
+  <div class="board" id="board"></div>
+  <div class="pool-h">
+    <h2>Les images</h2>
+    <p>Touchez une image puis un niveau (ou glissez-la). Touchez une image placée pour la retirer.</p>
+  </div>
+  <div class="pool" id="pool"></div>
+  <div class="bar">
+    <div class="msg" id="msg">Placez au moins une image dans chaque niveau.</div>
+    <button class="ghost" id="reset">Recommencer</button>
+    <button class="go" id="send" disabled>Envoyer mon classement</button>
+  </div>
+</section>
+
+<style>
+#v-res{display:none}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:22px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi b{display:block;font-size:34px;line-height:1.1}
+.kpi span{color:var(--mute);font-size:14px}
+.sec{margin:30px 0 12px}
+.sec h2{font-size:24px}
+.sec p{margin:4px 0 0;color:var(--mute);max-width:70ch}
+.tops{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.top{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.top h3{color:#fff;padding:10px 14px;font-size:18px;text-shadow:0 1px 1px rgba(0,0,0,.18)}
+.top ol{list-style:none;margin:0;padding:10px;display:grid;gap:8px}
+.top li{display:grid;grid-template-columns:28px 72px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:15px}
+.top li img{width:72px;height:54px;object-fit:cover;border-radius:8px}
+.top li .n{font-weight:700;font-size:18px;text-align:center}
+.top li .c{font-weight:700}
+.empty{color:var(--mute);padding:12px;font-size:15px}
+.rank{display:grid;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.rk{display:grid;grid-template-columns:54px minmax(0,190px) minmax(0,1fr) 56px;gap:10px;align-items:center;font-size:14px}
+.rk img{width:54px;height:40px;object-fit:cover;border-radius:6px}
+.stk{display:flex;height:22px;border-radius:6px;overflow:hidden;background:var(--line)}
+.stk i{display:block;height:100%}
+.rk .sc{font-weight:700;text-align:right;font-size:15px}
+.leg{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 10px;font-size:14px}
+.leg i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:5px}
+.pies{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.pie{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:center}
+.pie h3{grid-column:1/-1;font-size:17px}
+.pie ul{list-style:none;margin:0;padding:0;font-size:14px;display:grid;gap:4px}
+.pie li i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+@media(max-width:600px){.rk{grid-template-columns:48px minmax(0,1fr) 48px}.rk .nm{display:none}.pie{grid-template-columns:1fr;justify-items:center}}
+</style>
+<section id="v-res">
+  <div class="kpis" id="kpis"></div>
+  <div class="sec"><h2>Le top 4 de chaque niveau</h2><p>Les images le plus souvent placées dans chaque niveau, avec le nombre de participants qui l'ont fait.</p></div>
+  <div class="tops" id="tops"></div>
+  <div class="sec"><h2>Classement général des images</h2><p>Indice de bien-être moyen : Sérénité +2, Confiance +1, Indifférence 0, Stress −2, divisé par le nombre de participants qui ont classé l'image. La barre montre la répartition de ses votes.</p></div>
+  <div class="leg" id="leg"></div>
+  <div class="rank" id="rank"></div>
+  <div class="sec"><h2>Par thème</h2><p>Répartition des votes de chaque niveau selon les déterminants spatiaux de nos notes.</p></div>
+  <div class="pies" id="pies"></div>
+  <div class="tools">
+    <button class="ghost" id="copy">Copier les résultats (CSV)</button>
+    <span id="copied" style="align-self:center;color:var(--mute);font-size:14px"></span>
+  </div>
+</section>
+</main>
+
+<script>
+{
+// ⬇️ Collez ici l'URL de votre application Web Google Apps Script (se termine par /exec)
+const API='COLLER_ICI_URL_APPS_SCRIPT';
+const T=[
+ {k:'s',n:'Sérénité',h:3,c:'var(--s)',hc:'#b83a44',v:2},
+ {k:'c',n:'Confiance',h:2,c:'var(--c)',hc:'#ffc9b8',v:1},
+ {k:'i',n:'Indifférence',h:1,c:'var(--i)',hc:'#f4f4f4',v:0},
+ {k:'t',n:'Stress',h:1,c:'var(--t)',hc:'#3c3c3c',v:-2}];
+const HEX={s:'#81b9c2',c:'#9dc16f',i:'#e8cd66',t:'#f39a76'};
+const IM=[
+ ['Bûcheronnage','Activités économiques'],['Accrobranche','Loisirs'],['Tiny house','Logement & foyer'],['Sentier en sous-bois','Découverte'],['VTT en forêt','Loisirs'],
+ ['Chasse','Loisirs'],['Lac et village','Espace naturel'],['Ruisseau','Espace naturel'],['Randonnée','Découverte'],['Petite gare','Accessibilité'],
+ ['Baignade','Loisirs'],['Ferme et moutons','Lien social'],['Animaux de la forêt','Espace naturel'],['Fruitière (fromagerie)','Lien social'],['Potager','Logement & foyer'],
+ ['Repas entre amis','Logement & foyer'],['Marché','Lien social'],['École buissonnière','Pédagogique'],['Covoiturage','Accessibilité'],['Terrasse de café','Lien social']
+].map((a,i)=>({id:i+1,name:a[0],cat:a[1],src:'img/'+String(i+1).padStart(2,'0')+'.jpg'}));
+const MAX=4;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const heart=col=>`<svg width="22" height="20" viewBox="0 0 11 10" shape-rendering="crispEdges" aria-hidden="true"><path fill="#1b1b1b" d="M1 0h3v1h1v1h1V1h1V0h3v1h1v4h-1v1H9v1H8v1H7v1H6v1H5V9H4V8H3V7H2V6H1V5H0V1h1z"/><path fill="${col}" d="M1 1h3v1h1v1h1V2h1V1h3v4H9v1H8v1H7v1H6v1H5V8H4V7H3V6H2V5H1z"/><path fill="#fff" opacity=".7" d="M2 2h1v1H2z"/></svg>`;
+
+let place={};let sel=null;let db=null,me=null,all=[];
+try{const s=JSON.parse(localStorage.getItem('tl-draft')||'null');if(s)place=s}catch(e){}
+const inTier=k=>Object.keys(place).filter(id=>place[id]===k).map(Number);
+
+function card(im,placed){return `<div class="img${sel===im.id?' sel':''}" tabindex="0" draggable="true" data-id="${im.id}" role="button" aria-label="${esc(im.name)}${placed?' (placée)':''}"><img src="${im.src}" alt=""><span>${esc(im.name)}</span></div>`}
+function render(){
+  $('#board').innerHTML=T.map(t=>{const ids=inTier(t.k);const slots=MAX-ids.length;
+    return `<div class="row"><div class="lab" style="background:${t.c}">${t.n.toUpperCase()}<div class="hearts">${heart(t.hc).repeat(t.h)}</div><small>${ids.length}/${MAX}</small></div>
+    <div class="zone${sel&&!ids.includes(sel)&&ids.length<MAX?' ready':''}${ids.length>=MAX?' full':''}" data-k="${t.k}" tabindex="0" aria-label="Niveau ${t.n}">${ids.map(id=>card(IM[id-1],1)).join('')}${'<div class="slot"></div>'.repeat(slots)}</div></div>`}).join('');
+  $('#pool').innerHTML=IM.filter(im=>!place[im.id]).map(im=>card(im,0)).join('')||'<div class="empty">Toutes les images sont placées.</div>';
+  const ok=T.every(t=>inTier(t.k).length>0);
+  $('#send').disabled=!ok||!db;
+  if(!db) $('#msg').textContent=dbMsg;
+  else if(!ok) $('#msg').textContent='Placez au moins une image dans chaque niveau ('+T.filter(t=>!inTier(t.k).length).map(t=>t.n).join(', ')+' vide).';
+  else $('#msg').textContent=mine?'Classement prêt : vous pouvez remplacer votre envoi précédent.':'Classement prêt : envoyez-le !';
+  try{localStorage.setItem('tl-draft',JSON.stringify(place))}catch(e){}
+}
+function drop(id,k){
+  if(k&&place[id]!==k&&inTier(k).length>=MAX){$('#msg').textContent='Ce niveau a déjà 4 images : retirez-en une avant.';return}
+  if(k)place[id]=k;else delete place[id];sel=null;render();
+}
+let dbMsg='Connexion à la base des résultats…',mine=false;
+
+document.addEventListener('click',e=>{
+  const im=e.target.closest('.img');const z=e.target.closest('.zone');
+  if(im&&$('#v-vote').contains(im)){const id=+im.dataset.id;
+    if(place[id]&&sel!==id){ if(sel===null){drop(id,null);return} }
+    if(sel&&z&&sel!==id){drop(sel,z.dataset.k);return}
+    sel=sel===id?null:id;render();return}
+  if(z&&sel){drop(sel,z.dataset.k);return}
+  if(e.target.closest('#pool')&&sel&&place[sel]){drop(sel,null)}
+});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.img,.zone')){e.preventDefault();e.target.click()}});
+document.addEventListener('dragstart',e=>{const im=e.target.closest('.img');if(im){e.dataTransfer.setData('text/plain',im.dataset.id);sel=null}});
+document.addEventListener('dragover',e=>{if(e.target.closest('.zone,#pool'))e.preventDefault()});
+document.addEventListener('drop',e=>{const z=e.target.closest('.zone');const p=e.target.closest('#pool');if(!z&&!p)return;e.preventDefault();const id=+e.dataTransfer.getData('text/plain');if(id)drop(id,z?z.dataset.k:null)});
+$('#reset').onclick=()=>{place={};sel=null;render()};
+
+function tab(r){$('#v-vote').style.display=r?'none':'';$('#v-res').style.display=r?'block':'none';$('#tab-vote').setAttribute('aria-selected',!r);$('#tab-res').setAttribute('aria-selected',r);if(r){results();setTimeout(load,0)}if(location.hash!==(r?'#resultats':''))history.replaceState(null,'',r?'#resultats':location.pathname+location.search)}
+$('#tab-vote').onclick=()=>tab(false);$('#tab-res').onclick=()=>tab(true);
+if(location.hash==='#resultats')tab(true);
+
+function stats(){
+  const st=IM.map(im=>({...im,s:0,c:0,i:0,t:0}));
+  for(const v of all){const p=v.p||{};for(const id in p){const o=st[+id-1];if(o&&HEX[p[id]])o[p[id]]++}}
+  st.forEach(o=>{o.n=o.s+o.c+o.i+o.t;o.score=o.n?(2*o.s+o.c-2*o.t)/o.n:null});
+  return st;
+}
+function results(){
+  const st=stats();const n=all.length;
+  const tot=k=>st.reduce((a,o)=>a+o[k],0);
+  const best=[...st].filter(o=>o.n).sort((a,b)=>b.score-a.score||b.n-a.n);
+  $('#kpis').innerHTML=`<div class="kpi"><b>${n}</b><span>participant${n>1?'s':''}</span></div>`+
+   `<div class="kpi"><b>${best[0]?esc(best[0].name):'—'}</b><span>image la plus apaisante</span></div>`+
+   `<div class="kpi"><b>${best.length?esc(best[best.length-1].name):'—'}</b><span>image la plus stressante</span></div>`+
+   `<div class="kpi"><b>${n?Math.round(100*tot('s')/(tot('s')+tot('c')+tot('i')+tot('t'))):0} %</b><span>des placements en Sérénité</span></div>`;
+  $('#tops').innerHTML=T.map(t=>{const l=[...st].filter(o=>o[t.k]).sort((a,b)=>b[t.k]-a[t.k]).slice(0,4);
+    return `<div class="top"><h3 style="background:${t.c}">${t.n}</h3>${l.length?`<ol>${l.map((o,i)=>`<li><span class="n">${i+1}</span><img src="${o.src}" alt=""><span>${esc(o.name)}</span><span class="c">${o[t.k]} vote${o[t.k]>1?'s':''}</span></li>`).join('')}</ol>`:'<div class="empty">Pas encore de vote.</div>'}</div>`}).join('');
+  $('#leg').innerHTML=T.map(t=>`<span><i style="background:${HEX[t.k]}"></i>${t.n}</span>`).join('');
+  const ranked=[...st].sort((a,b)=>(b.score??-9)-(a.score??-9)||b.n-a.n);
+  $('#rank').innerHTML=ranked.map(o=>`<div class="rk"><img src="${o.src}" alt=""><span class="nm">${esc(o.name)}</span><div class="stk" title="${o.s} sérénité, ${o.c} confiance, ${o.i} indifférence, ${o.t} stress">${o.n?T.map(t=>`<i style="width:${100*o[t.k]/o.n}%;background:${HEX[t.k]}"></i>`).join(''):''}</div><span class="sc">${o.score==null?'—':(o.score>0?'+':'')+o.score.toFixed(1)}</span></div>`).join('');
+  const cats=[...new Set(IM.map(i=>i.cat))];const CC=['#2f6f4a','#81b9c2','#e8a33d','#9dc16f','#c2654b','#7d6bb0','#d9c35a','#5b7f8c'];
+  $('#pies').innerHTML=T.map(t=>{const vals=cats.map(c=>st.filter(o=>o.cat===c).reduce((a,o)=>a+o[t.k],0));const sum=vals.reduce((a,b)=>a+b,0);
+    let a0=-Math.PI/2,arcs='';
+    if(sum)vals.forEach((v,i)=>{if(!v)return;const a1=a0+2*Math.PI*v/sum;const big=a1-a0>Math.PI?1:0;
+      if(v===sum)arcs+=`<circle cx="70" cy="70" r="52" fill="none" stroke="${CC[i]}" stroke-width="30"/>`;
+      else arcs+=`<path d="M${70+52*Math.cos(a0)} ${70+52*Math.sin(a0)}A52 52 0 ${big} 1 ${70+52*Math.cos(a1)} ${70+52*Math.sin(a1)}" fill="none" stroke="${CC[i]}" stroke-width="30"/>`;a0=a1});
+    else arcs='<circle cx="70" cy="70" r="52" fill="none" stroke="var(--line)" stroke-width="30"/>';
+    return `<div class="pie"><h3>${t.n}</h3><svg viewBox="0 0 140 140" width="140" height="140" role="img" aria-label="Camembert ${t.n}">${arcs}<text x="70" y="76" text-anchor="middle" font-size="18" font-weight="700" fill="currentColor">${sum}</text></svg><ul>${cats.map((c,i)=>vals[i]?`<li><i style="background:${CC[i]}"></i>${esc(c)} — ${Math.round(100*vals[i]/sum)} %</li>`:'').join('')||'<li>Pas encore de vote.</li>'}</ul></div>`}).join('');
+}
+$('#copy').onclick=async()=>{const st=stats();const csv=['image;theme;serenite;confiance;indifference;stress;nb_placements;indice'].concat(st.map(o=>[o.name,o.cat,o.s,o.c,o.i,o.t,o.n,o.score==null?'':o.score.toFixed(2).replace('.',',')].join(';'))).join('\n');
+  try{await navigator.clipboard.writeText(csv);$('#copied').textContent='Copié : collez-le dans Excel ou Google Sheets.'}catch(e){$('#copied').textContent='Copie refusée par le navigateur.'}};
+
+const ready=/^https:\/\/script\.google\.com\//.test(API);
+try{me=localStorage.getItem('tl-id')}catch(e){}
+if(!me){me='p-'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);try{localStorage.setItem('tl-id',me)}catch(e){}}
+async function load(){
+  if(!ready)return;
+  try{const r=await fetch(API+'?t='+Date.now());const j=await r.json();all=Array.isArray(j.votes)?j.votes:[];
+    mine=all.some(v=>v.id===me);
+    if(mine&&!Object.keys(place).length){place={...(all.find(v=>v.id===me).p||{})}}
+    db=true;render();if($('#v-res').style.display==='block')results();
+  }catch(e){db=true;render()}
+}
+$('#send').onclick=async()=>{
+  if(!ready)return;$('#send').disabled=true;$('#msg').textContent='Envoi…';
+  try{const r=await fetch(API,{method:'POST',body:JSON.stringify({id:me,p:place})});const j=await r.json();
+    if(!j.ok)throw new Error(j.error||'refusé');mine=true;
+    $('#msg').textContent='Merci ! Votre classement est enregistré. Allez voir l’onglet Résultats.';$('#send').disabled=false;load();
+  }catch(e){$('#msg').textContent='Envoi impossible ('+(e.message||'réseau')+'). Réessayez dans un instant.';$('#send').disabled=false}
+};
+dbMsg=ready?'Chargement…':'Site pas encore relié au Google Sheet (variable API).';
+if(ready){db=true}
+render();load();setInterval(()=>{if($('#v-res').style.display==='block')load()},15000);
+}
+</script>
+</body>
+</html>

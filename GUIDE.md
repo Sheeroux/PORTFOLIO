@@ -7,17 +7,14 @@ Site statique (HTML, CSS et JavaScript dans un seul fichier), en français et en
 ```
 rania-portfolio/
 ├── index.html                  ← tout le site (structure, style, animations, traductions FR/EN)
-├── nous.html                   ← ♡ la page secrète (feu d'artifice + votre histoire)
+├── tierlist-bien-etre/         ← tier list participative (projet Nature et bien-être)
 ├── .nojekyll                   ← indique à GitHub Pages de servir les fichiers tels quels
 ├── README.md                   ← ce fichier
 └── assets/
     ├── cv-rania-elache.jpg     ← le CV affiché dans la fenêtre « Voir mon CV »
     ├── favicon.svg             ← l'icône de l'onglet (monogramme « RE »)
     ├── docs/                   ← les rapports et documents PDF à ajouter
-    ├── img/                    ← les images des projets à ajouter
-    ├── nous/                   ← ♡ vos photos à deux + la chanson (sweet.mp3)
-    ├── ciel.js                 ← les étoiles pour « Notre ciel » (ne pas modifier)
-    └── ciel-LICENSE.txt        ← licence des données d'étoiles (à garder)
+    └── img/                    ← les images des projets à ajouter
 ```
 
 Les polices (Cormorant Garamond et Jost) se chargent depuis Google Fonts : rien à installer.
@@ -80,46 +77,3 @@ Tout se trouve dans `index.html` :
 Après une modification sur GitHub (en éditant le fichier ou en le renvoyant), le site se met à jour tout seul en 1 à 2 minutes.
 
 
-## ♡ La page secrète (`nous.html`)
-
-**Accès :** dans le menu, le petit cœur vide à côté de « Rania Elache » mène à `nous.html`.
-La page demande d'abord une question secrète. Avec la bonne réponse, elle lance le feu d'artifice (un cœur, puis « Joyeux anniversaire », puis « Je t'aime »), puis affiche le compteur, la lettre, votre histoire en photos et les cartes « Pourquoi je t'aime ».
-
-**Tout se modifie en haut du script de `nous.html`, dans le bloc `var NOUS = { ... }` :**
-- `lui` : ton prénom.
-- `question` : la question affichée à l'entrée (« C'est quand, la première fois que je t'ai offert des fleurs ? »).
-- `reponseHash` : l'empreinte de la réponse (voir plus bas).
-- `debut` : la date du début de votre histoire, au format `"2024-05-12"`, pour le compteur. Si elle est vide, le compteur est caché.
-- `lettre` : la lettre, avec `a` (« Ma Rania, »), `texte` (un paragraphe par ligne) et `signature`.
-- `histoire` : vos moments, **dans l'ordre chronologique**. Chaque moment a `date`, `titre`, `legende` (le texte manuscrit sous la photo), `photo` et `description`. Tu peux en mettre autant que tu veux.
-- `raisons` : le texte des cartes à retourner.
-- `lettres` : les lettres de la fin de la page. `principale` est la grande enveloppe du centre (son ouverture déclenche une pluie de pétales et des fleurs qui éclosent) ; `autres` sont les petites enveloppes autour. Pour chacune : `label` (texte sur l'enveloppe), `a` (première ligne, peut être vide), `texte` (un paragraphe par élément) et `signature`.
-- `fin` : la phrase de la fin.
-- `ciel` : le soir de votre rencontre, avec `date` (**vérifie l'année**), `heure`, `lieu`, `lat`/`lon` (Lyon par défaut ; pour Bourges : 47.0810 / 2.3988) et `fuseau` (2 en avril). Le ciel est calculé pour de vrai : vraies étoiles, constellations et Lune à sa vraie phase. La carte est interactive : au survol (ou au toucher sur téléphone), une constellation s'illumine et son nom s'affiche en français et en latin.
-- `cadeau` : le texte révélé sous la carte à gratter.
-- `musique` : la chanson qui se lance quand elle descend sous le feu d'artifice.
-
-**La chanson.** Mets le fichier audio dans `assets/nous/` sous le nom `sweet.mp3`, ou change le chemin dans `musique.fichier`. Elle démarre en fondu dès qu'elle quitte le feu d'artifice, et un petit lecteur en bas à droite permet de la mettre en pause. S'il n'y a pas de fichier, le lecteur n'apparaît pas.
-⚠️ Un MP3 de la chanson dans un dépôt public revient à le partager publiquement. Ça reste « toléré » pour un usage perso comme celui-ci, mais tu peux aussi garder le dépôt le temps de l'anniversaire, puis retirer le fichier.
-
-**Les sons du feu d'artifice** sont fabriqués en direct par le navigateur : sifflement des fusées, détonation et crépitements, répartis à gauche ou à droite selon la position de la fusée. Il n'y a aucun fichier à ajouter. Le bouton « 🔊 Son », en haut à droite, les coupe. Ils s'arrêtent dès qu'elle descend dans la page, et c'est la chanson qui prend le relais.
-
-**Les lys** poussent sur les côtés pendant qu'elle descend : la tige grandit, les feuilles sortent, puis les pétales s'ouvrent et les étamines apparaissent. S'il remonte, ils se referment.
-
-**Ordre de la page :** feu d'artifice → prénoms et compteur → lettre (l'enveloppe s'ouvre toute seule) → notre ciel → notre histoire → pourquoi je t'aime → carte à gratter → fin.
-
-**Photos :** mets-les dans `assets/nous/`, puis écris par exemple `photo: "assets/nous/01-rencontre.jpg"`.
-
-**Changer la réponse secrète.** La réponse n'est jamais écrite en clair, seule son empreinte SHA-256 est stockée.
-1. Ouvre `nous.html` dans le navigateur, puis la console (F12 → Console).
-2. Tape `hashReponse("ta réponse")` et appuie sur Entrée.
-3. Copie le texte affiché dans `reponseHash: "..."`.
-
-Les majuscules, les accents, les espaces et la ponctuation sont ignorés. Les **dates** sont reconnues sous toutes leurs formes : « 3 décembre », « 3 decembre », « le 3 déc. », « 03/12 », « 3-12-2025 »… sont toutes acceptées.
-Réponse actuelle : **3 décembre**.
-
-**Bon à savoir :**
-- La question décourage les visiteurs (et les recruteurs), mais ce n'est pas un coffre-fort. Le dépôt GitHub étant public, quelqu'un qui fouille le dépôt peut voir les fichiers, y compris les photos de `assets/nous/`. Ne mets rien de trop intime.
-- La page est marquée `noindex`, donc Google ne la référence pas.
-- La question est posée à chaque visite. C'est voulu : les navigateurs n'autorisent la musique qu'après un geste de la personne (taper la réponse et valider), ce qui permet à la chanson de se lancer toute seule ensuite.
-- Le bouton « Revoir le feu d'artifice » en bas de la page relance l'animation.
