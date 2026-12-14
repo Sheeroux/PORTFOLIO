@@ -274,6 +274,12 @@ section{position:relative}
 .more .arr{transition:transform .3s}
 .more:hover .arr{transform:translateX(4px)}
 .feature__main .more,.xp .more,.memoire__right .more{margin-top:24px}
+.d-ue{list-style:none;display:grid;gap:10px}
+.d-ue li{padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.7);border:1px solid var(--line)}
+.d-ue b{display:block;font-weight:500;font-size:.95rem;color:var(--ink);margin-bottom:4px}
+.d-ue span{display:block;color:var(--ink-soft);font-weight:300;font-size:.92rem;line-height:1.55}
+.tl__actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.tl__actions .more{margin-top:0}
 .more-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:auto}
 .more-row .more{margin-top:24px}
 .more--doc{background:var(--terra);border-color:var(--terra);color:#fff}
@@ -414,6 +420,7 @@ section{position:relative}
       <a href="#parcours" class="nav__link" data-i18n="nav.parcours">Parcours</a>
       <a href="#experience" class="nav__link" data-i18n="nav.xp">Expériences</a>
       <a href="#projects" class="nav__link" data-i18n="nav.projects">Projets</a>
+      <a href="#detail-maquette-master" class="nav__link" data-detail="maquette-master" data-i18n="nav.master">Le master</a>
       <a href="#contact" class="nav__link" data-i18n="nav.contact">Contact</a>
       <div class="lang" role="group" aria-label="Langue">
         <button type="button" data-lang="fr" class="is-on">FR</button>
@@ -644,6 +651,7 @@ section{position:relative}
             <span class="tag" data-i18n="par.t5">Politiques publiques</span>
             <span class="tag" data-i18n="par.t6">Diagnostic territorial</span>
           </div>
+          <div class="tl__actions"><button type="button" class="more" data-detail="maquette-master"><span data-i18n="maq.btn">Voir la maquette du master</span> <span class="arr">→</span></button><a class="more more--doc" href="assets/docs/plaquette-master-gtdl-addt-2026-2027.pdf" target="_blank" rel="noopener"><span data-i18n="maq.pdf">Plaquette (PDF)</span> <span class="arr">↗</span></a></div>
         </div>
       </div>
       <div class="tl reveal d1">
@@ -949,7 +957,7 @@ section{position:relative}
     "int.1":"Photography","int.2":"Architecture","int.3":"Swimming","int.4":"Travel","int.5":"Drawing",
     "ct.eyebrow":"Contact","ct.title":"Let's shape places <em>where life feels good.</em>",
     "ct.lede":"I am looking for a 3 to 6-month internship starting in March 2027. Feel free to get in touch.",
-    "ct.copy":"Copy","more":"View details","readmem":"Read the dissertation","readrep":"Read the report","d.prev":"Previous","d.next":"Next","ct.cv":"View my CV",
+    "ct.copy":"Copy","more":"View details","readmem":"Read the dissertation","maq.btn":"View the master's programme","maq.pdf":"Brochure (PDF)","nav.master":"The master's","readrep":"Read the report","d.prev":"Previous","d.next":"Next","ct.cv":"View my CV",
     "ft.text":"© 2026 · Spatial planning &amp; sustainable territorial development · Lyon",
     "cv.title":"Curriculum vitae","cv.open":"CV as PDF ↗"
   };
@@ -1223,6 +1231,23 @@ var DETAILS = {
     links: []
   },
 
+  "maquette-master": {
+    solo: true,
+    kind: { fr: "Formation", en: "Degree" },
+    title: { fr: "Maquette du master", en: "Master's programme" },
+    meta: [ { fr: "Master Gestion des Territoires et Développement Local (GTDL)", en: "Master's in Territorial Management and Local Development (GTDL)" }, { fr: "Parcours ADDT", en: "ADDT track" }, { fr: "Université Jean Moulin Lyon 3", en: "Université Jean Moulin Lyon 3" } ],
+    kpis: [ { n: "120", fr: "crédits ECTS sur 2 ans", en: "ECTS credits over 2 years" }, { n: "2 à 4 mois", fr: "de stage en fin de M1", en: "internship at the end of M1" }, { n: "M2", fr: "en alternance", en: "work-study year" } ],
+    context: {
+      fr: ["Le parcours Aménagement et Développement Durable des Territoires forme de futurs cadres pour les collectivités territoriales, les bureaux d'études et les associations, sur des sujets liés aux transitions et au développement des territoires : habitat, qualité de vie, déchets, foncier, immobilier, mobilités, tourisme…", "En M1, les cours ont lieu de septembre à mars, suivis d'un stage de 2 à 4 mois et d'un mémoire. Le M2 se fait en alternance (apprentissage, contrat de professionnalisation ou stage alterné), avec un mémoire et un voyage d'étude. Tout au long du master, des ateliers professionnels sont menés sur des commandes réelles."],
+      en: ["The Spatial Planning and Sustainable Territorial Development track trains future professionals for local authorities, consultancies and non-profits, on issues linked to transitions and territorial development: housing, quality of life, waste, land, real estate, mobility, tourism…", "In M1, classes run from September to March, followed by a 2 to 4-month internship and a dissertation. M2 is a work-study year (apprenticeship, professionalisation contract or alternating internship), with a dissertation and a study trip. Throughout the programme, professional workshops are carried out on real commissions."]
+    },
+    missions: { fr: [], en: [] },
+    sections: [{"h": {"fr": "M1 · Semestre 1 · 30 ECTS", "en": "M1 · Semester 1 · 30 ECTS"}, "items": [{"t": {"fr": "Acteurs et enjeux de l'aménagement et du développement des territoires", "en": "Stakeholders and issues in spatial planning and territorial development"}, "c": {"fr": ["Institutions et politique d'aménagement des collectivités territoriales", "Aménagement et développement local des territoires", "Transition énergétique des territoires", "Animation économique, patrimoniale, sociale et numérique des territoires"], "en": ["Local authority institutions and planning policy", "Spatial planning and local development", "Energy transition of territories", "Economic, heritage, social and digital development of territories"]}}, {"t": {"fr": "Gestion des ressources et des communs", "en": "Managing resources and commons"}, "c": {"fr": ["Adaptation des territoires au changement climatique", "Ressources et biens communs", "Gestion des espaces naturels protégés"], "en": ["Climate change adaptation of territories", "Resources and common goods", "Management of protected natural areas"]}}, {"t": {"fr": "Outils et méthodes", "en": "Tools and methods"}, "c": {"fr": ["Méthodologie professionnelle", "Gestion de projet de l'atelier professionnel", "Géomatique pour l'aménagement", "Anglais de l'aménagement"], "en": ["Professional methodology", "Project management for the professional workshop", "Geomatics for spatial planning", "English for spatial planning"]}}, {"t": {"fr": "Pratique professionnelle", "en": "Professional practice"}, "c": {"fr": ["Atelier professionnel"], "en": ["Professional workshop"]}}]}, {"h": {"fr": "M1 · Semestre 2 · 30 ECTS", "en": "M1 · Semester 2 · 30 ECTS"}, "items": [{"t": {"fr": "Fondements généraux de l'aménagement", "en": "Foundations of spatial planning"}, "c": {"fr": ["Formes urbaines, logiques de localisation et métropolisation", "Conception et planification des projets d'aménagement", "Législation et pratique de l'aménagement et de l'urbanisme"], "en": ["Urban forms, location patterns and metropolisation", "Design and planning of development projects", "Planning and urban development law and practice"]}}, {"t": {"fr": "Usage et qualité des territoires", "en": "Uses and quality of territories"}, "c": {"fr": ["Nature en ville et introduction au bien-être", "Alimentation et circuits courts", "Démarches territoriales et collectives d'économie circulaire"], "en": ["Nature in the city and introduction to well-being", "Food and short supply chains", "Territorial and collective circular economy approaches"]}}, {"t": {"fr": "Outils et méthodes", "en": "Tools and methods"}, "c": {"fr": ["Atelier professionnel", "Méthodologie universitaire"], "en": ["Professional workshop", "Academic methodology"]}}, {"t": {"fr": "Pratique professionnelle", "en": "Professional practice"}, "c": {"fr": ["Stage de 2 à 4 mois et mémoire", "Soutenance"], "en": ["2 to 4-month internship and dissertation", "Oral defence"]}}]}, {"h": {"fr": "M2 (en alternance) · Semestre 3 · 30 ECTS", "en": "M2 (work-study) · Semester 3 · 30 ECTS"}, "items": [{"t": {"fr": "Gouvernance : maîtriser les enjeux", "en": "Governance: mastering the issues"}, "c": {"fr": ["Intégration environnementale des projets d'aménagement", "Droit et législation de l'environnement"], "en": ["Environmental integration of development projects", "Environmental law and legislation"]}}, {"t": {"fr": "Environnement, ressources, gestion", "en": "Environment, resources, management"}, "c": {"fr": ["Risques et territoires", "Mobilités : politiques, usages et comportements"], "en": ["Risks and territories", "Mobility: policies, uses and behaviour"]}}, {"t": {"fr": "Aménagement et développement", "en": "Planning and development"}, "c": {"fr": ["Projets d'aménagement et modes de financement", "Enjeux contemporains des villes durables"], "en": ["Development projects and funding models", "Contemporary challenges of sustainable cities"]}}, {"t": {"fr": "Outils et méthodes", "en": "Tools and methods"}, "c": {"fr": ["Méthodologie du mémoire", "Outils de communication", "Séminaires de lectures", "Géomatique pour l'aménagement"], "en": ["Dissertation methodology", "Communication tools", "Reading seminars", "Geomatics for spatial planning"]}}, {"t": {"fr": "Pratique professionnelle", "en": "Professional practice"}, "c": {"fr": ["Atelier professionnel"], "en": ["Professional workshop"]}}]}, {"h": {"fr": "M2 (en alternance) · Semestre 4 · 30 ECTS", "en": "M2 (work-study) · Semester 4 · 30 ECTS"}, "items": [{"t": {"fr": "Développement urbain durable", "en": "Sustainable urban development"}, "c": {"fr": ["Ingénierie urbaine durable", "Gestion durable des ressources et des paysages", "Qualité de vie et attractivité territoriale"], "en": ["Sustainable urban engineering", "Sustainable management of resources and landscapes", "Quality of life and territorial attractiveness"]}}, {"t": {"fr": "Usages et conceptions des opérations d'aménagement", "en": "Uses and design of development operations"}, "c": {"fr": ["Gouvernance, jeux d'acteurs et nouveaux modèles économiques", "Évaluation et participation"], "en": ["Governance, stakeholder dynamics and new economic models", "Evaluation and public participation"]}}, {"t": {"fr": "Habitat et logement", "en": "Housing"}, "c": {"fr": ["Politiques de la ville et du logement", "Foncier, immobilier et renouvellement urbain"], "en": ["Urban and housing policy", "Land, real estate and urban regeneration"]}}, {"t": {"fr": "Pratique professionnelle", "en": "Professional practice"}, "c": {"fr": ["Apprentissage ou stage et mémoire", "Soutenance"], "en": ["Apprenticeship or internship and dissertation", "Oral defence"]}}, {"t": {"fr": "Pratiques collectives", "en": "Collective practice"}, "c": {"fr": ["Conférences professionnelles", "Séminaire scientifique GTDL", "Projet collectif et voyage d'étude"], "en": ["Professional conferences", "GTDL research seminar", "Group project and study trip"]}}]}],
+    tools: { fr: [], en: [] },
+    images: [],
+    docs: [ { fr: "Plaquette officielle du master 2026 – 2027", en: "Official programme brochure 2026 – 2027 (in French)", file: "assets/docs/plaquette-master-gtdl-addt-2026-2027.pdf", note: { fr: "4 pages · Université Jean Moulin Lyon 3", en: "4 pages · Université Jean Moulin Lyon 3" } } ],
+    links: []
+  },
   "logement-etudiant": {
     kind: { fr: "Habitat", en: "Housing" },
     title: { fr: "Logement étudiant", en: "Student housing" },
@@ -1238,7 +1263,7 @@ var DETAILS = {
 };
 
 (function(){
-  var ORDER = Object.keys(DETAILS);
+  var ORDER = Object.keys(DETAILS).filter(function(k){ return !DETAILS[k].solo; });
   var UI = {
     fr: { context: "Contexte", missions: "Ce que j'ai réalisé", tools: "Méthodes & outils", gallery: "Galerie", docs: "Documents", links: "Liens", related: "Voir aussi", soon: "Disponible sur demande", read: "Lire", dl: "Télécharger", pdf: "Document PDF", file: "Document" },
     en: { context: "Context", missions: "What I did", tools: "Methods & tools", gallery: "Gallery", docs: "Documents", links: "Links", related: "See also", soon: "Available on request", read: "Read", dl: "Download", pdf: "PDF document", file: "Document" }
@@ -1262,6 +1287,11 @@ var DETAILS = {
     if (ctx && ctx.length){ h += '<div class="d-sec"><div class="d-h">' + u.context + "</div>" + [].concat(ctx).map(function(p){ return "<p>" + esc(p) + "</p>"; }).join("") + "</div>"; }
     var mis = T(d.missions);
     if (mis && mis.length){ h += '<div class="d-sec"><div class="d-h">' + u.missions + '</div><ul class="bullets">' + mis.map(function(m){ return "<li>" + esc(m) + "</li>"; }).join("") + "</ul></div>"; }
+    (d.sections || []).forEach(function(sec){
+      h += '<div class="d-sec"><div class="d-h">' + esc(T(sec.h)) + '</div><ul class="d-ue">' + sec.items.map(function(it){
+        return "<li><b>" + esc(T(it.t)) + "</b><span>" + T(it.c).map(esc).join(" · ") + "</span></li>";
+      }).join("") + "</ul></div>";
+    });
     var tools = T(d.tools);
     if (tools && tools.length){ h += '<div class="d-sec"><div class="d-h">' + u.tools + '</div><div class="d-tags">' + tools.map(function(t){ return '<span class="tag">' + esc(t) + "</span>"; }).join("") + "</div></div>"; }
     if (d.images && d.images.length){ h += '<div class="d-sec"><div class="d-h">' + u.gallery + '</div><div class="d-gallery">' + d.images.map(function(im){ var c = T(im); return '<figure><a href="' + esc(im.src) + '" target="_blank" rel="noopener"><img src="' + esc(im.src) + '" alt="' + esc(c) + '" loading="lazy"></a>' + (c ? "<figcaption>" + esc(c) + "</figcaption>" : "") + "</figure>"; }).join("") + "</div></div>"; }
@@ -1282,7 +1312,8 @@ var DETAILS = {
     body.innerHTML = h;
     body.scrollTop = 0;
     var i = ORDER.indexOf(id);
-    prevB.disabled = i <= 0; nextB.disabled = i >= ORDER.length - 1;
+    prevB.disabled = i <= 0; nextB.disabled = i < 0 || i >= ORDER.length - 1;
+    prevB.parentNode.style.display = d.solo ? "none" : "";
   }
   function open(id){
     if (!DETAILS[id]) return;
