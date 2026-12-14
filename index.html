@@ -314,9 +314,25 @@ section{position:relative}
 .d-h::after{content:"";flex:1;height:1px;background:var(--line)}
 .d-sec p{color:var(--ink-soft);font-weight:300;font-size:1.02rem;margin-bottom:12px}
 .d-tags{display:flex;flex-wrap:wrap;gap:7px}
-.d-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.d-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
 .d-gallery figure{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--paper)}
-.d-gallery img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.d-gallery img{width:100%;aspect-ratio:1123/794;object-fit:contain;background:#fff;transition:transform .4s}
+.d-gallery a{display:block;overflow:hidden;cursor:zoom-in}
+.d-gallery a:hover img{transform:scale(1.03)}
+.glb{position:fixed;inset:0;z-index:200;background:rgba(30,22,28,.9);display:flex;align-items:center;justify-content:center;padding:56px 64px;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.glb.on{opacity:1;visibility:visible}
+.glb figure{max-width:min(1200px,100%);margin:0;text-align:center}
+.glb img{max-width:100%;max-height:calc(100vh - 150px);margin:0 auto;border-radius:6px;background:#fff;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.glb figcaption{color:#f6e6e9;font-size:.95rem;margin-top:12px}
+.glb figcaption small{opacity:.6;margin-left:8px}
+.glb button{position:absolute;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.25);color:#fff;font-size:1.5rem;line-height:1;background:rgba(255,255,255,.06);transition:background .25s}
+.glb button:hover{background:rgba(255,255,255,.18)}
+.glb__close{top:14px;right:16px}
+.glb__prev{left:12px;top:50%;transform:translateY(-50%)}
+.glb__next{right:12px;top:50%;transform:translateY(-50%)}
+.glb__open{position:absolute;bottom:16px;right:20px;color:rgba(246,230,233,.75);font-size:.85rem}
+.glb__open:hover{color:#fff}
+@media (max-width:680px){ .glb{padding:60px 8px} .glb__prev,.glb__next{top:auto;bottom:12px;transform:none} .glb__open{bottom:24px;left:50%;right:auto;transform:translateX(-50%)} }
 .d-gallery figcaption{font-size:.8rem;color:var(--ink-soft);padding:8px 12px}
 .d-docs{display:flex;flex-direction:column;gap:10px}
 .doc{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.7)}
@@ -795,7 +811,7 @@ section{position:relative}
         <span class="tag" data-i18n="pj.4.tag">Morphologie urbaine</span>
         <h3 class="project__title">Part-Dieu</h3>
         <p data-i18n="pj.4.p">Analyse diachronique des évolutions morphologiques du quartier entre 1984 et 2022.</p>
-        <button type="button" class="more" data-detail="part-dieu"><span data-i18n="more">Voir le détail</span> <span class="arr">→</span></button>
+        <div class="more-row"><button type="button" class="more" data-detail="part-dieu"><span data-i18n="more">Voir le détail</span> <span class="arr">→</span></button><button type="button" class="more more--doc" data-detail="part-dieu" data-maps><span data-i18n="maps">Voir les cartes</span> <span class="arr">↗</span></button></div>
       </article>
       <article class="card project reveal d1">
         <span class="project__n">05</span>
@@ -880,6 +896,7 @@ section{position:relative}
   </div>
 </div>
 <!-- Panneau de détail (rempli automatiquement à partir de DETAILS, dans le script) -->
+<div class="glb" id="glb" role="dialog" aria-label="Carte"><button type="button" class="glb__close" aria-label="Fermer">×</button><button type="button" class="glb__prev" aria-label="Précédente">‹</button><figure><img id="glb-img" alt=""><figcaption id="glb-cap"></figcaption></figure><button type="button" class="glb__next" aria-label="Suivante">›</button><a class="glb__open" id="glb-open" target="_blank" rel="noopener"></a></div>
 <div class="drawer" id="drawer" aria-hidden="true">
   <div class="drawer__veil" data-close-drawer></div>
   <aside class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="d-title">
@@ -961,7 +978,7 @@ section{position:relative}
     "int.1":"Photography","int.2":"Architecture","int.3":"Swimming","int.4":"Travel","int.5":"Drawing",
     "ct.eyebrow":"Contact","ct.title":"Let's shape places <em>where life feels good.</em>",
     "ct.lede":"I am looking for a 3 to 6-month internship starting in March 2027, followed by a work-study position for my second Master's year (2027 – 2028). Feel free to get in touch.",
-    "ct.copy":"Copy","more":"View details","readmem":"Read the dissertation","maq.btn":"View the master's programme","maq.pdf":"Brochure (PDF)","nav.master":"The master's","readrep":"Read the report","d.prev":"Previous","d.next":"Next","ct.cv":"View my CV",
+    "ct.copy":"Copy","more":"View details","readmem":"Read the dissertation","maq.btn":"View the master's programme","maq.pdf":"Brochure (PDF)","nav.master":"The master's","readrep":"Read the report","maps":"View the maps","d.prev":"Previous","d.next":"Next","ct.cv":"View my CV",
     "ft.text":"© 2026 · Spatial planning &amp; sustainable territorial development · Lyon",
     "cv.title":"Curriculum vitae","cv.open":"CV as PDF ↗"
   };
@@ -1212,13 +1229,31 @@ var DETAILS = {
   "part-dieu": {
     kind: { fr: "Morphologie urbaine", en: "Urban morphology" },
     title: { fr: "Part-Dieu", en: "Part-Dieu" },
-    meta: [ { fr: "Projet universitaire", en: "University project" }, { fr: "1984 – 2022", en: "1984 – 2022" } ],
-    kpis: [],
-    context: { fr: ["Analyse diachronique des évolutions morphologiques du quartier de la Part-Dieu entre 1984 et 2022."], en: ["Diachronic analysis of the morphological changes in the Part-Dieu district between 1984 and 2022."] },
-    missions: { fr: [], en: [] },
-    tools: { fr: ["Analyse diachronique", "Morphologie urbaine", "Cartographie"], en: ["Diachronic analysis", "Urban morphology", "Cartography"] },
-    images: [],
-    docs: [ { fr: "Dossier du projet", en: "Project report", file: "" } ],
+    meta: [ { fr: "Licence 3 · 2025", en: "Bachelor's year 3 · 2025" }, { fr: "Travail en groupe (3 étudiantes)", en: "Group project (3 students)" }, { fr: "Lyon 3e", en: "Lyon 3rd district" } ],
+    kpis: [ { n: "380", fr: "bâtiments analysés", en: "buildings analysed" }, { n: "1984 → 2022", fr: "deux dates comparées", en: "two dates compared" }, { n: "11", fr: "cartes réalisées sous ArcGIS", en: "maps produced in ArcGIS" } ],
+    context: {
+      fr: ["Analyse diachronique de la morphologie urbaine du quartier de la Part-Dieu entre 1984 et 2022, sous ArcGIS. Un quartier choisi parce qu'il est emblématique des grandes transformations urbaines, avec des limites nettes et un bâti dense mais varié : bureaux, tours, centre commercial, équipements.", "Principal résultat : pas de transformation radicale, mais une modernisation progressive. L'habitat collectif reste dominant (environ 41 % des bâtiments en 2022), tandis que les bureaux, les équipements et les commerces progressent et que les ateliers, les entrepôts et les petits garages ont presque disparu."],
+      en: ["Diachronic analysis of the urban morphology of the Part-Dieu district between 1984 and 2022, using ArcGIS. The district was chosen because it embodies major urban transformations, with clear boundaries and dense yet varied buildings: offices, towers, a shopping centre, public facilities.", "Main finding: no radical transformation, but gradual modernisation. Collective housing remains dominant (around 41% of buildings in 2022), while offices, public facilities and shops have grown and workshops, warehouses and small garages have almost disappeared."]
+    },
+    missions: {
+      fr: ["Géoréférencement de l'orthophotographie et des plans parcellaires de 1984 sur l'orthophotographie de 2022.", "Qualification de chaque bâtiment : typologie (tyba), fonction dominante (fobad) et nombre de niveaux.", "Cartographie des bâtiments construits et démolis entre 1984 et 2022, avec leur année.", "Analyse statistique de l'évolution des typologies et des fonctions, puis définition d'un sous-secteur centré sur le quartier d'affaires (210 bâtiments sur 380)."],
+      en: ["Georeferenced the 1984 aerial photograph and cadastral plans onto the 2022 aerial photograph.", "Characterised every building: type (tyba), main use (fobad) and number of storeys.", "Mapped the buildings constructed and demolished between 1984 and 2022, with their year.", "Analysed how building types and uses changed, then defined a sub-sector focused on the business district (210 of the 380 buildings)."]
+    },
+    tools: { fr: ["ArcGIS", "Géoréférencement", "Analyse diachronique", "Morphologie urbaine", "Cartographie", "Data GrandLyon"], en: ["ArcGIS", "Georeferencing", "Diachronic analysis", "Urban morphology", "Cartography", "Data GrandLyon"] },
+    images: [
+      { src: "assets/img/part-dieu/01-secteur-etude.jpg", fr: "Carte du secteur d'étude", en: "Study area" },
+      { src: "assets/img/part-dieu/02-georeferencement-ortho-1984.jpg", fr: "Géoréférencement de l'orthophotographie de 1984", en: "Georeferencing of the 1984 aerial photograph" },
+      { src: "assets/img/part-dieu/03-georeferencement-plans-1984.jpg", fr: "Géoréférencement des plans parcellaires de 1984", en: "Georeferencing of the 1984 cadastral plans" },
+      { src: "assets/img/part-dieu/04-typologie-bati-1984.jpg", fr: "Typologie du bâti en 1984", en: "Building types in 1984" },
+      { src: "assets/img/part-dieu/05-typologie-bati-2022.jpg", fr: "Typologie du bâti en 2022", en: "Building types in 2022" },
+      { src: "assets/img/part-dieu/06-batiments-construits-1984-2022.jpg", fr: "Bâtiments construits entre 1984 et 2022", en: "Buildings constructed between 1984 and 2022" },
+      { src: "assets/img/part-dieu/07-batiments-demolis-1984-2022.jpg", fr: "Bâtiments démolis entre 1984 et 2022", en: "Buildings demolished between 1984 and 2022" },
+      { src: "assets/img/part-dieu/08-annee-construction.jpg", fr: "Année de construction du bâti", en: "Year of construction" },
+      { src: "assets/img/part-dieu/09-annee-demolition.jpg", fr: "Année de démolition du bâti (1984 – 2022)", en: "Year of demolition (1984 – 2022)" },
+      { src: "assets/img/part-dieu/10-niveaux-batiments-2022.jpg", fr: "Nombre de niveaux des bâtiments en 2022", en: "Number of storeys in 2022" },
+      { src: "assets/img/part-dieu/11-sous-secteur-2022.jpg", fr: "Sous-secteur du quartier d'affaires en 2022", en: "Business district sub-sector in 2022" }
+    ],
+    docs: [],
     links: []
   },
 
@@ -1298,7 +1333,7 @@ var DETAILS = {
     });
     var tools = T(d.tools);
     if (tools && tools.length){ h += '<div class="d-sec"><div class="d-h">' + u.tools + '</div><div class="d-tags">' + tools.map(function(t){ return '<span class="tag">' + esc(t) + "</span>"; }).join("") + "</div></div>"; }
-    if (d.images && d.images.length){ h += '<div class="d-sec"><div class="d-h">' + u.gallery + '</div><div class="d-gallery">' + d.images.map(function(im){ var c = T(im); return '<figure><a href="' + esc(im.src) + '" target="_blank" rel="noopener"><img src="' + esc(im.src) + '" alt="' + esc(c) + '" loading="lazy"></a>' + (c ? "<figcaption>" + esc(c) + "</figcaption>" : "") + "</figure>"; }).join("") + "</div></div>"; }
+    if (d.images && d.images.length){ h += '<div class="d-sec"><div class="d-h">' + u.gallery + '</div><div class="d-gallery">' + d.images.map(function(im){ var c = T(im); return '<figure><a class="glink" data-i="' + d.images.indexOf(im) + '" href="' + esc(im.src) + '" target="_blank" rel="noopener"><img src="' + esc(im.src) + '" alt="' + esc(c) + '" loading="lazy"></a>' + (c ? "<figcaption>" + esc(c) + "</figcaption>" : "") + "</figure>"; }).join("") + "</div></div>"; }
     if (d.docs && d.docs.length){
       h += '<div class="d-sec"><div class="d-h">' + u.docs + '</div><div class="d-docs">';
       d.docs.forEach(function(doc){
@@ -1319,6 +1354,31 @@ var DETAILS = {
     prevB.disabled = i <= 0; nextB.disabled = i < 0 || i >= ORDER.length - 1;
     prevB.parentNode.style.display = d.solo ? "none" : "";
   }
+  /* Visionneuse des images d'un panneau */
+  var G = function(id){ return document.getElementById(id); };
+  var glb = G("glb"), glbI = 0, glbList = [];
+  function showGLB(){
+    var im = glbList[glbI]; if (!im) return;
+    G("glb-img").src = im.src; G("glb-img").alt = T(im);
+    G("glb-cap").innerHTML = esc(T(im)) + "<small>" + (glbI + 1) + " / " + glbList.length + "</small>";
+    G("glb-open").href = im.src; G("glb-open").textContent = lang() === "en" ? "Open full size ↗" : "Ouvrir en grand ↗";
+  }
+  function openGLB(i){ if (!openId) return; glbList = DETAILS[openId].images || []; if (!glbList.length) return; glbI = i || 0; showGLB(); glb.classList.add("on"); }
+  function closeGLB(){ glb.classList.remove("on"); }
+  function stepGLB(n){ glbI = (glbI + n + glbList.length) % glbList.length; showGLB(); }
+  glb.querySelector(".glb__close").addEventListener("click", closeGLB);
+  glb.querySelector(".glb__prev").addEventListener("click", function(){ stepGLB(-1); });
+  glb.querySelector(".glb__next").addEventListener("click", function(){ stepGLB(1); });
+  glb.addEventListener("click", function(e){ if (e.target === glb) closeGLB(); });
+  document.addEventListener("keydown", function(e){
+    if (!glb.classList.contains("on")) return;
+    if (e.key === "Escape") closeGLB(); else if (e.key === "ArrowRight") stepGLB(1); else if (e.key === "ArrowLeft") stepGLB(-1); else return;
+    e.stopImmediatePropagation(); e.preventDefault();
+  }, true);
+  document.addEventListener("click", function(e){
+    var a = e.target.closest && e.target.closest(".glink");
+    if (a){ e.preventDefault(); openGLB(+a.dataset.i); }
+  });
   function open(id){
     if (!DETAILS[id]) return;
     if (!openId) lastFocus = document.activeElement;
@@ -1338,7 +1398,7 @@ var DETAILS = {
   }
   document.addEventListener("click", function(e){
     var b = e.target.closest("[data-detail]");
-    if (b){ e.preventDefault(); open(b.getAttribute("data-detail")); return; }
+    if (b){ e.preventDefault(); open(b.getAttribute("data-detail")); if (b.hasAttribute("data-maps")) setTimeout(function(){ openGLB(0); }, 450); return; }
     if (e.target.closest("[data-close-drawer]")) close();
   });
   prevB.addEventListener("click", function(){ var i = ORDER.indexOf(openId); if (i > 0) open(ORDER[i - 1]); });
