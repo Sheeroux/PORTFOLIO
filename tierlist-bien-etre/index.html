@@ -230,9 +230,12 @@ function results(){
   const st=stats();const n=all.length;
   const tot=k=>st.reduce((a,o)=>a+o[k],0);
   const best=[...st].filter(o=>o.n).sort((a,b)=>b.score-a.score||b.n-a.n);
+  const mx=k=>Math.max(0,...st.map(o=>o[k]));
+  const lead=k=>{const m=mx(k);if(!m)return '—';const l=st.filter(o=>o[k]===m).map(o=>esc(o.name));return l.length>2?l.slice(0,2).join(', ')+'…':l.join(' et ')};
+  const cnt=k=>{const m=mx(k);return m?` (${m} vote${m>1?'s':''} ${k==='s'?'Sérénité':'Stress'})`:''};
   $('#kpis').innerHTML=`<div class="kpi"><b>${n}</b><span>participant${n>1?'s':''}</span></div>`+
-   `<div class="kpi"><b>${best[0]?esc(best[0].name):'—'}</b><span>image la plus apaisante</span></div>`+
-   `<div class="kpi"><b>${best.length?esc(best[best.length-1].name):'—'}</b><span>image la plus stressante</span></div>`+
+   `<div class="kpi"><b>${lead('s')}</b><span>image la plus apaisante${cnt('s')}</span></div>`+
+   `<div class="kpi"><b>${lead('t')}</b><span>image la plus stressante${cnt('t')}</span></div>`+
    `<div class="kpi"><b>${n?Math.round(100*tot('s')/(tot('s')+tot('c')+tot('i')+tot('t'))):0} %</b><span>des placements en Sérénité</span></div>`;
   $('#tops').innerHTML=T.map(t=>{const l=[...st].filter(o=>o[t.k]).sort((a,b)=>b[t.k]-a[t.k]).slice(0,4);
     return `<div class="top"><h3 style="background:${t.c}">${t.n}</h3>${l.length?`<ol>${l.map((o,i)=>`<li><span class="n">${i+1}</span><img src="${o.src}" alt=""><span>${esc(o.name)}</span><span class="c">${o[t.k]} vote${o[t.k]>1?'s':''}</span></li>`).join('')}</ol>`:'<div class="empty">Pas encore de vote.</div>'}</div>`}).join('');
