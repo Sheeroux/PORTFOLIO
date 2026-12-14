@@ -274,6 +274,10 @@ section{position:relative}
 .more .arr{transition:transform .3s}
 .more:hover .arr{transform:translateX(4px)}
 .feature__main .more,.xp .more,.memoire__right .more{margin-top:24px}
+.more-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:auto}
+.more-row .more{margin-top:24px}
+.more--doc{background:var(--terra);border-color:var(--terra);color:#fff}
+.more--doc:hover{background:var(--terra-deep);border-color:var(--terra-deep)}
 .project .more{margin-top:auto;padding-top:9px}
 .project p{margin-bottom:6px}
 .project--wide .more{margin-top:6px}
@@ -695,7 +699,7 @@ section{position:relative}
           <li data-i18n="xp.2.b2">Contribution à la mise à jour des fiches « Journées familles » avec la chargée de cohésion sociale et la CAF du Rhône.</li>
           <li data-i18n="xp.2.b3">Observation de deux chantiers jeunes Ville Vie Vacances (VVV) et analyse des enjeux de cohésion sociale pour le mémoire de recherche.</li>
         </ul>
-        <button type="button" class="more" data-detail="stage-segapal"><span data-i18n="more">Voir le détail</span> <span class="arr">→</span></button>
+        <div class="more-row"><button type="button" class="more" data-detail="stage-segapal"><span data-i18n="more">Voir le détail</span> <span class="arr">→</span></button><a class="more more--doc" href="assets/docs/memoire-grand-parc-elache-rania-2026.pdf" target="_blank" rel="noopener"><span data-i18n="readmem">Lire le mémoire</span> <span class="arr">↗</span></a></div>
       </article>
       <article class="card xp reveal d1">
         <div class="xp__date" data-i18n="xp.3.date">Mai – juillet 2025</div>
@@ -736,7 +740,7 @@ section{position:relative}
           <div><b>12</b><span data-i18n="pj.mem.k1">entretiens semi-directifs</span></div>
           <div><b>15</b><span data-i18n="pj.mem.k2">jeunes interrogés</span></div>
         </div>
-        <button type="button" class="more" data-detail="memoire"><span data-i18n="more">Voir le détail</span> <span class="arr">→</span></button>
+        <div class="more-row"><button type="button" class="more" data-detail="memoire"><span data-i18n="more">Voir le détail</span> <span class="arr">→</span></button><a class="more more--doc" href="assets/docs/memoire-grand-parc-elache-rania-2026.pdf" target="_blank" rel="noopener"><span data-i18n="readmem">Lire le mémoire</span> <span class="arr">↗</span></a></div>
       </div>
     </article>
 
@@ -945,7 +949,7 @@ section{position:relative}
     "int.1":"Photography","int.2":"Architecture","int.3":"Swimming","int.4":"Travel","int.5":"Drawing",
     "ct.eyebrow":"Contact","ct.title":"Let's shape places <em>where life feels good.</em>",
     "ct.lede":"I am looking for a 3 to 6-month internship starting in March 2027. Feel free to get in touch.",
-    "ct.copy":"Copy","more":"View details","d.prev":"Previous","d.next":"Next","ct.cv":"View my CV",
+    "ct.copy":"Copy","more":"View details","readmem":"Read the dissertation","d.prev":"Previous","d.next":"Next","ct.cv":"View my CV",
     "ft.text":"© 2026 · Spatial planning &amp; sustainable territorial development · Lyon",
     "cv.title":"Curriculum vitae","cv.open":"CV as PDF ↗"
   };
@@ -1090,7 +1094,10 @@ var DETAILS = {
     },
     tools: { fr: ["Éducation à l'environnement", "Cohésion sociale", "Observation de terrain", "Travail partenarial"], en: ["Environmental education", "Social cohesion", "Field observation", "Partnership work"] },
     images: [],
-    docs: [ { fr: "Rapport de stage", en: "Internship report", file: "" } ],
+    docs: [
+      { fr: "Mémoire de recherche (rédigé pendant ce stage)", en: "Research dissertation (written during this internship)", file: "assets/docs/memoire-grand-parc-elache-rania-2026.pdf", note: { fr: "121 pages · en français", en: "121 pages · in French" } },
+      { fr: "Rapport de stage", en: "Internship report", file: "" }
+    ],
     links: [],
     related: "memoire"
   },
@@ -1129,7 +1136,7 @@ var DETAILS = {
     },
     tools: { fr: ["Entretiens semi-directifs", "Observation participante", "Politique de la Ville", "Analyse qualitative"], en: ["Semi-structured interviews", "Participant observation", "Urban policy", "Qualitative analysis"] },
     images: [],
-    docs: [ { fr: "Mémoire (PDF)", en: "Dissertation (PDF)", file: "" } ],
+    docs: [ { fr: "Mémoire de recherche", en: "Research dissertation", file: "assets/docs/memoire-grand-parc-elache-rania-2026.pdf", note: { fr: "121 pages · en français", en: "121 pages · in French" } } ],
     links: [],
     related: "stage-segapal"
   },
