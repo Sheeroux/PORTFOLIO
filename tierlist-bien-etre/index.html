@@ -166,7 +166,7 @@ const IM=[
 ].map((a,i)=>({id:i+1,name:a[0],cat:a[1],src:'img/'+String(i+1).padStart(2,'0')+'.jpg'}));
 const MAX=1;
 const CODE_HASH='ac759571653873305caa6bdd0eaf0f5f1d5794fef635f8a86379a48ca5d15fb0';
-let unlocked=false;try{unlocked=sessionStorage.getItem('tl-ok')===CODE_HASH}catch(e){}
+let unlocked=true;try{unlocked=sessionStorage.getItem('tl-ok')===CODE_HASH}catch(e){}
 function showRes(){document.getElementById('lock').hidden=unlocked;document.getElementById('resbody').hidden=!unlocked}
 document.getElementById('lockf').addEventListener('submit',async e=>{e.preventDefault();
   const v=document.getElementById('code').value.trim().toLowerCase();
